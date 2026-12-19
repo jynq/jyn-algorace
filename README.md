@@ -1,0 +1,48 @@
+# Algorace
+
+Wizualizator algorytmów sortowania: animacje na Canvas, oś czasu z przewijaniem w obie strony, pseudokod podświetlany na żywo i link, który odtwarza dokładnie ten sam przebieg.
+
+## Uruchomienie
+
+```bash
+npm install
+npm run dev        # serwer deweloperski
+npm test           # testy rdzenia i silnika (Vitest + fast-check)
+npm run typecheck  # w tym sprawdzenie, że rdzeń nie używa DOM
+npm run build
+```
+
+## Co już działa (etap 1–2)
+
+- 6 algorytmów: Bubble, Insertion, Selection, Merge, Quick (Lomuto), Heap
+- 6 wzorców danych: losowe, posortowane, odwrócone, prawie posortowane, mało unikalnych, organy
+- prędkość od 1 do 1000 kroków na sekundę (skala logarytmiczna)
+- krok w przód i wstecz, suwak osi czasu, skróty: spacja, strzałki
+- liczniki porównań, zamian i zapisów
+- stan w adresie URL (`?algo=quick&data=random&n=80&seed=42`) i przycisk kopiowania linku
+
+## Architektura
+
+```
+src/
+├─ core/     czysty TypeScript, zero DOM: algorytmy jako generatory zdarzeń, dane z ziarnem
+├─ engine/   SortTrace (zapis zdarzeń + snapshoty co 500 kroków) i Player (zegar)
+├─ view/     renderer słupków na Canvas, dostaje tylko stan
+├─ ui/       React + Zustand: panel sterowania i pętla requestAnimationFrame
+└─ share/    kodowanie konfiguracji w URL
+```
+
+Algorytm nigdy nie rysuje. Zwraca (`yield`) zdarzenia `compare`, `swap`, `set`, `sorted`, a każde niesie numer linii pseudokodu. `SortTrace` zapisuje je raz, dzięki czemu przewijanie wstecz to powrót do najbliższego snapshotu i dogranie brakujących zdarzeń.
+
+Granica jest pilnowana przez kompilator: `tsconfig.pure.json` obejmuje `src/core` i `src/engine` bez biblioteki `DOM`, więc `document` czy `window` w algorytmie nie przejdzie `npm run typecheck`.
+
+### Jak dodać algorytm
+
+1. Utwórz `src/core/sorting/twoj.ts` z generatorem `function* (a: number[]): Generator<SortEvent>` i tablicą pseudokodu.
+2. Dopisz wpis w `src/core/registry.ts`.
+
+Testy w `src/core/__tests__/sorting.test.ts` obejmą go automatycznie.
+
+## Deploy
+
+`.github/workflows/ci.yml` uruchamia lint, testy i build, a po pushu na `main` publikuje stronę na GitHub Pages (w ustawieniach repo: Pages → Source: GitHub Actions).

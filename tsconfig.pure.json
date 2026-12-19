@@ -1,0 +1,22 @@
+{
+  // Rdzeń algorytmów i silnik odtwarzania nie mogą dotykać przeglądarki:
+  // brak biblioteki DOM sprawia, że użycie window/document nie skompiluje się.
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.pure.tsbuildinfo",
+    "target": "es2023",
+    "lib": ["ES2023"],
+    "types": [],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "erasableSyntaxOnly": true,
+    "noFallthroughCasesInSwitch": true
+  },
+  "include": ["src/core", "src/engine"],
+  "exclude": ["**/__tests__/**"]
+}
