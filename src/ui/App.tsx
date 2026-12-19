@@ -8,19 +8,40 @@ import { useSortPlayback } from './useSortPlayback'
 
 const fmt = new Intl.NumberFormat('pl-PL')
 
+function formatCompute(ms: number | null): string {
+  if (ms === null) return '…'
+  if (ms < 0.01) return '< 0,01 ms'
+  if (ms < 10) return `${ms.toLocaleString('pl-PL', { maximumFractionDigits: 2 })} ms`
+  return `${ms.toLocaleString('pl-PL', { maximumFractionDigits: 0 })} ms`
+}
+
+function formatClock(ms: number): string {
+  const total = ms / 1000
+  const minutes = Math.floor(total / 60)
+  const seconds = (total - minutes * 60).toLocaleString('pl-PL', { minimumFractionDigits: 1, maximumFractionDigits: 1 })
+  return minutes > 0 ? `${minutes}:${seconds.padStart(4, '0')}` : `${seconds} s`
+}
+
 export function App() {
   const store = useAppStore()
-  const { trace, cursor, playing, togglePlay, pause, stepForward, stepBack, seek } = useSortPlayback()
+  const { trace, cursor, computeMs, animationMs, playing, togglePlay, pause, stepForward, stepBack, seek } = useSortPlayback()
   const info = getSortAlgorithm(store.algorithm)
   const state = trace.current
   const activeLine = state.last && state.last.t !== 'sorted' ? state.last.line : -1
   const done = cursor >= trace.length
   const [copied, setCopied] = useState(false)
 
+  // Przeglądarki limitują replaceState (Safari: 100 razy na 10 s), a suwak rozmiaru
+  // zmienia stan przy każdym ruchu. Adres aktualizujemy dopiero, gdy wartości się uspokoją.
+  const query = serializeConfig(store)
   useEffect(() => {
-    const query = serializeConfig(store)
-    window.history.replaceState(null, '', `${window.location.pathname}${query}`)
-  }, [store])
+    const timer = setTimeout(() => {
+      if (window.location.search !== query) {
+        window.history.replaceState(null, '', `${window.location.pathname}${query}`)
+      }
+    }, 300)
+    return () => clearTimeout(timer)
+  }, [query])
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -41,7 +62,7 @@ export function App() {
   })
 
   const copyLink = async () => {
-    await navigator.clipboard.writeText(window.location.href)
+    await navigator.clipboard.writeText(`${window.location.origin}${window.location.pathname}${query}`)
     setCopied(true)
     setTimeout(() => setCopied(false), 1500)
   }
@@ -128,6 +149,14 @@ export function App() {
               <dt>Zapisy</dt>
               <dd>{fmt.format(state.counters.writes)}</dd>
             </div>
+            <div title="Czas od startu animacji przy wybranej prędkości">
+              <dt>Czas animacji</dt>
+              <dd>{formatClock(animationMs)}</dd>
+            </div>
+            <div title="Rzeczywisty czas działania algorytmu na tych danych, bez animacji (średnia z wielu przebiegów)">
+              <dt>Czas obliczeń</dt>
+              <dd>{formatCompute(computeMs)}</dd>
+            </div>
           </dl>
           <div className="transport">
             <button type="button" onClick={() => { pause(); seek(0) }} aria-label="Na początek">⏮</button>
@@ -173,7 +202,10 @@ export function App() {
       </main>
 
       <footer className="footer">
-        <a href="https://github.com/jynq">GitHub</a> · logika w czystym TypeScripcie, widok na Canvas
+        <span>
+          Zbudował <a href="https://github.com/jynq">jynq</a>
+        </span>
+        <a href="https://github.com/jynq/jyn-algorace">Kod źródłowy na GitHubie ↗</a>
       </footer>
     </div>
   )

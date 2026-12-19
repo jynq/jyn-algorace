@@ -18,7 +18,7 @@ npm run build
 - 6 wzorców danych: losowe, posortowane, odwrócone, prawie posortowane, mało unikalnych, organy
 - prędkość od 1 do 1000 kroków na sekundę (skala logarytmiczna)
 - krok w przód i wstecz, suwak osi czasu, skróty: spacja, strzałki
-- liczniki porównań, zamian i zapisów
+- liczniki porównań, zamian i zapisów, czas animacji i rzeczywisty czas obliczeń algorytmu
 - stan w adresie URL (`?algo=quick&data=random&n=80&seed=42`) i przycisk kopiowania linku
 
 ## Architektura
