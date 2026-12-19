@@ -202,9 +202,6 @@ export function App() {
       </main>
 
       <footer className="footer">
-        <span>
-          Zbudował <a href="https://github.com/jynq">jynq</a>
-        </span>
         <a href="https://github.com/jynq/jyn-algorace">Kod źródłowy na GitHubie ↗</a>
       </footer>
     </div>
