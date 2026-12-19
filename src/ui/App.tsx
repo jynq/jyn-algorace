@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { INPUT_PATTERNS, type InputPattern } from '../core/inputs'
 import { getSortAlgorithm, SORT_ALGORITHMS } from '../core/registry'
 import { MAX_SIZE, MIN_SIZE, serializeConfig } from '../share/url'
+import { AlgorithmInfo } from './AlgorithmInfo'
 import { BarsCanvas } from './BarsCanvas'
 import { speedToStepsPerSecond, useAppStore } from './store'
 import { useSortPlayback } from './useSortPlayback'
@@ -24,7 +25,8 @@ function formatClock(ms: number): string {
 
 export function App() {
   const store = useAppStore()
-  const { trace, cursor, computeMs, animationMs, playing, togglePlay, pause, stepForward, stepBack, seek } = useSortPlayback()
+  const { trace, cursor, computeMs, animationMs, playing, togglePlay, pause, stepForward, stepBack, seek } =
+    useSortPlayback()
   const info = getSortAlgorithm(store.algorithm)
   const state = trace.current
   const activeLine = state.last && state.last.t !== 'sorted' ? state.last.line : -1
@@ -136,6 +138,24 @@ export function App() {
       <main className="stage">
         <div className="viz">
           <BarsCanvas state={state} maxValue={store.size} version={cursor} />
+          <ul className="legend" aria-label="Legenda kolorów">
+            <li>
+              <i style={{ background: 'var(--bar)' }} />
+              jeszcze nieposortowany
+            </li>
+            <li>
+              <i style={{ background: 'var(--bar-compare)' }} />
+              właśnie porównywany
+            </li>
+            <li>
+              <i style={{ background: 'var(--bar-write)' }} />
+              zamiana lub zapis
+            </li>
+            <li>
+              <i style={{ background: 'var(--bar-sorted)' }} />
+              na swoim miejscu
+            </li>
+          </ul>
           <dl className="counters">
             <div>
               <dt>Porównania</dt>
@@ -159,13 +179,49 @@ export function App() {
             </div>
           </dl>
           <div className="transport">
-            <button type="button" onClick={() => { pause(); seek(0) }} aria-label="Na początek">⏮</button>
-            <button type="button" onClick={() => { pause(); stepBack() }} aria-label="Krok wstecz">◂</button>
+            <button
+              type="button"
+              onClick={() => {
+                pause()
+                seek(0)
+              }}
+              aria-label="Na początek"
+            >
+              ⏮
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                pause()
+                stepBack()
+              }}
+              aria-label="Krok wstecz"
+            >
+              ◂
+            </button>
             <button type="button" className="primary" onClick={togglePlay} aria-label={playing ? 'Pauza' : 'Start'}>
               {playing ? '❚❚' : done ? '↺' : '▶'}
             </button>
-            <button type="button" onClick={() => { pause(); stepForward() }} aria-label="Krok do przodu">▸</button>
-            <button type="button" onClick={() => { pause(); seek(trace.length) }} aria-label="Na koniec">⏭</button>
+            <button
+              type="button"
+              onClick={() => {
+                pause()
+                stepForward()
+              }}
+              aria-label="Krok do przodu"
+            >
+              ▸
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                pause()
+                seek(trace.length)
+              }}
+              aria-label="Na koniec"
+            >
+              ⏭
+            </button>
             <input
               className="timeline"
               type="range"
@@ -185,16 +241,7 @@ export function App() {
         </div>
 
         <aside className="panel">
-          <h2>{info.name}</h2>
-          <p className="complexity">{info.complexity}</p>
-          <p>{info.description}</p>
-          <ol className="pseudocode">
-            {info.pseudocode.map((line, i) => (
-              <li key={i} className={i === activeLine ? 'active' : undefined}>
-                <code>{line}</code>
-              </li>
-            ))}
-          </ol>
+          <AlgorithmInfo info={info} activeLine={activeLine} />
           <button type="button" className="share" onClick={copyLink}>
             {copied ? 'Skopiowano!' : 'Kopiuj link do tego przebiegu'}
           </button>
