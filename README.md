@@ -15,18 +15,19 @@ npm run build
 ## Co już działa (etap 1–2)
 
 - 6 algorytmów: Bubble, Insertion, Selection, Merge, Quick (Lomuto), Heap
+- wyścig: 2–4 algorytmy obok siebie na tych samych danych, ze wspólnym sterowaniem i podium
 - 6 wzorców danych: losowe, posortowane, odwrócone, prawie posortowane, mało unikalnych, organy
 - prędkość od 1 do 1000 kroków na sekundę (skala logarytmiczna)
 - krok w przód i wstecz, suwak osi czasu, skróty: spacja, strzałki
 - liczniki porównań, zamian i zapisów, czas animacji i rzeczywisty czas obliczeń algorytmu
-- stan w adresie URL (`?algo=quick&data=random&n=80&seed=42`) i przycisk kopiowania linku
+- stan w adresie URL (`?algo=quick&data=random&n=80&seed=42`) i przycisk kopiowania linku, dla wyścigu `?race=quick,merge,heap&data=random&n=80&seed=42`
 
 ## Architektura
 
 ```
 src/
 ├─ core/     czysty TypeScript, zero DOM: algorytmy jako generatory zdarzeń, dane z ziarnem
-├─ engine/   SortTrace (zapis zdarzeń + snapshoty co 500 kroków) i Player (zegar)
+├─ engine/   SortTrace (zapis zdarzeń + snapshoty co 500 kroków), Race (kilka SortTrace na wspólnej osi) i Player (zegar)
 ├─ view/     renderer słupków na Canvas, dostaje tylko stan
 ├─ ui/       React + Zustand: panel sterowania i pętla requestAnimationFrame
 └─ share/    kodowanie konfiguracji w URL

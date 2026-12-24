@@ -1,11 +1,16 @@
 import { create } from 'zustand'
 import type { InputPattern } from '../core/inputs'
-import { parseConfig, type ShareableConfig } from '../share/url'
+import { parseConfig, toggleRacer, type Mode, type ShareableConfig } from '../share/url'
 
 interface AppStore extends ShareableConfig {
-  /** Pozycja suwaka prędkości 0..100, przeliczana logarytmicznie na 1..1000 kroków/s. */
-  speed: number
+  /**
+   * Pozycja suwaka prędkości 0..100, przeliczana logarytmicznie na 1..1000 kroków/s.
+   * Osobna dla każdego trybu: wyścig trwa tyle, co najwolniejszy algorytm, więc startuje szybciej.
+   */
+  speeds: Record<Mode, number>
+  setMode: (mode: Mode) => void
   setAlgorithm: (algorithm: string) => void
+  toggleRacer: (id: string) => void
   setPattern: (pattern: InputPattern) => void
   setSize: (size: number) => void
   setSeed: (seed: number) => void
@@ -14,12 +19,14 @@ interface AppStore extends ShareableConfig {
 
 export const useAppStore = create<AppStore>((set) => ({
   ...parseConfig(typeof window === 'undefined' ? '' : window.location.search),
-  speed: 50,
+  speeds: { single: 50, race: 80 },
+  setMode: (mode) => set({ mode }),
   setAlgorithm: (algorithm) => set({ algorithm }),
+  toggleRacer: (id) => set((s) => ({ racers: toggleRacer(s.racers, id) })),
   setPattern: (pattern) => set({ pattern }),
   setSize: (size) => set({ size }),
   setSeed: (seed) => set({ seed }),
-  setSpeed: (speed) => set({ speed }),
+  setSpeed: (speed) => set((s) => ({ speeds: { ...s.speeds, [s.mode]: speed } })),
 }))
 
 export function speedToStepsPerSecond(speed: number): number {
