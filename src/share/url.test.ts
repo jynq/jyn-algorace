@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest'
+import { MUD, paintCell, WALL } from '../core/grid/board'
+import { generateBoard } from '../core/grid/maps'
 import { DEFAULT_CONFIG, parseConfig, serializeConfig, toggleRacer, type ShareableConfig } from './url'
 
 describe('stan w URL', () => {
@@ -38,6 +40,43 @@ describe('stan w URL', () => {
   })
 })
 
+describe('siatka w URL', () => {
+  const grid: ShareableConfig = {
+    ...DEFAULT_CONFIG,
+    mode: 'grid',
+    grid: {
+      algorithms: ['astar', 'bfs'],
+      map: 'mud',
+      size: 's',
+      seed: 7,
+      board: generateBoard('mud', 's', 7),
+      edited: false,
+    },
+  }
+
+  it('wygenerowana mapa to krótki link', () => {
+    expect(serializeConfig(grid)).toBe('?path=astar,bfs&map=mud&size=s&seed=7')
+    expect(parseConfig(serializeConfig(grid))).toEqual(grid)
+  })
+
+  it('ręcznie zmieniona mapa wraca co do pola', () => {
+    let board = paintCell(paintCell(grid.grid.board, 0, WALL), 22, MUD)
+    board = { ...board, start: 5, cells: board.cells.slice() }
+    board.cells[5] = 0
+    const config = { ...grid, grid: { ...grid.grid, board, edited: true } }
+    expect(parseConfig(serializeConfig(config))).toEqual(config)
+  })
+
+  it('uszkodzony rysunek zastępuje mapą z ziarna', () => {
+    const base = serializeConfig(grid)
+    for (const bad of ['&cells=!!!&from=1&to=2', '&cells=AAAA&from=1&to=2', '&cells=&from=x']) {
+      expect(parseConfig(base + bad)).toEqual(grid)
+    }
+    const good = serializeConfig({ ...grid, grid: { ...grid.grid, edited: true } })
+    expect(parseConfig(good.replace(/from=\d+/, 'from=99999'))).toEqual(grid)
+  })
+})
+
 describe('wybór zawodników', () => {
   it('dodaje na koniec i usuwa', () => {
     expect(toggleRacer(['quick', 'merge'], 'heap')).toEqual(['quick', 'merge', 'heap'])
@@ -49,5 +88,10 @@ describe('wybór zawodników', () => {
     const four = ['quick', 'merge', 'heap', 'bubble']
     expect(toggleRacer(two, 'quick')).toEqual(two)
     expect(toggleRacer(four, 'insertion')).toEqual(four)
+  })
+
+  it('na siatce wystarczy jeden algorytm', () => {
+    expect(toggleRacer(['astar', 'bfs'], 'bfs', 1)).toEqual(['astar'])
+    expect(toggleRacer(['astar'], 'astar', 1)).toEqual(['astar'])
   })
 })

@@ -13,6 +13,15 @@
   --bar-compare: #fbbf24;
   --bar-write: #f43f5e;
   --bar-sorted: #34d399;
+  --grid-line: #1a212b;
+  --wall: #8491a6;
+  --mud: #6b4a2b;
+  --frontier: #22d3ee;
+  --visited-from: #4338ca;
+  --visited-to: #a78bfa;
+  --route: #fde047;
+  --start: #34d399;
+  --goal: #f43f5e;
   font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   background: var(--bg);
   color: var(--text);
@@ -417,7 +426,45 @@ button.primary {
   gap: 12px;
 }
 
+.grid-lanes {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+}
+
+.grid-canvas {
+  width: 100%;
+  max-height: 75vh;
+  display: block;
+  border-radius: 6px;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+}
+
+.tools span,
+.lane-description {
+  color: var(--muted);
+}
+
+.lane-description {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.lane-counters em {
+  color: var(--bar-compare);
+  font-style: normal;
+}
+
 .lane {
+  align-content: start;
   --place-color: var(--border);
   display: grid;
   gap: 8px;

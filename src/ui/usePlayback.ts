@@ -1,13 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Player } from '../engine/player'
+import type { Timeline } from '../engine/race'
 import { speedToStepsPerSecond, useAppStore } from './store'
-
-/** Coś, co da się przewijać krok po kroku: pojedynczy SortTrace albo cały Race. */
-export interface Timeline {
-  readonly length: number
-  readonly cursor: number
-  seek(target: number): void
-}
 
 /** Napędza oś czasu przez requestAnimationFrame i obsługuje skróty klawiszowe. */
 export function usePlayback(timeline: Timeline) {
