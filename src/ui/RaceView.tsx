@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import { generateInput } from '../core/inputs'
 import { getSortAlgorithm } from '../core/registry'
 import { Race } from '../engine/race'
+import { SortTrace } from '../engine/trace'
 import { BarsCanvas } from './BarsCanvas'
 import { formatClock, formatInt } from './format'
 import { Legend } from './Legend'
@@ -15,14 +16,10 @@ import { usePlayback } from './usePlayback'
 export function RaceView() {
   const { racers, pattern, size, seed } = useAppStore()
   const infos = useMemo(() => racers.map(getSortAlgorithm), [racers])
-  const race = useMemo(
-    () =>
-      new Race(
-        generateInput(pattern, size, seed),
-        infos.map((info) => info.run),
-      ),
-    [infos, pattern, size, seed],
-  )
+  const race = useMemo(() => {
+    const input = generateInput(pattern, size, seed)
+    return new Race(infos.map((info) => new SortTrace(input, info.run)))
+  }, [infos, pattern, size, seed])
   const playback = usePlayback(race)
 
   return (
@@ -65,7 +62,14 @@ export function RaceView() {
         })}
       </div>
 
-      {playback.done && <Podium standings={race.standings} names={infos.map((info) => info.name)} />}
+      {playback.done && (
+        <Podium
+          standings={race.standings}
+          names={infos.map((info) => info.name)}
+          stepsLabel="kroki"
+          bestLabel="najmniej kroków"
+        />
+      )}
 
       <div className="race-footer">
         <p>
