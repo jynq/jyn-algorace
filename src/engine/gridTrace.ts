@@ -2,15 +2,12 @@ import type { Board } from '../core/grid/board'
 import type { PathAlgorithm, Route, Visit } from '../core/grid/search'
 
 export const UNSEEN = 0
-/** Discovered, waiting in the queue. */
 export const FRONTIER = 1
 export const VISITED = 2
 
-/** Recording of a map search. A step is one visited cell, so the length is the number of visited cells. */
 export class GridTrace {
   readonly board: Board
   readonly route: Route | null
-  /** State of every cell after `cursor` steps. */
   readonly marks: Uint8Array
   /** Number of the step in which the cell was visited; 0 if not yet. */
   readonly order: Uint16Array

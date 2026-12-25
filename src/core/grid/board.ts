@@ -14,12 +14,10 @@ export interface Board {
 
 export const MUD_COST = 5
 
-/** Cost of entering a cell. */
 export function cellCost(board: Board, cell: number): number {
   return board.cells[cell] === MUD ? MUD_COST : 1
 }
 
-/** Neighbours of a cell in four directions, walls excluded. */
 export function neighbors(board: Board, cell: number): number[] {
   const { cols, rows, cells } = board
   const x = cell % cols
@@ -32,7 +30,6 @@ export function neighbors(board: Board, cell: number): number[] {
   return out
 }
 
-/** Returns a new map with the cell painted, or the same map if nothing changes. */
 export function paintCell(board: Board, cell: number, kind: Cell): Board {
   if (cell === board.start || cell === board.goal || board.cells[cell] === kind) return board
   const cells = board.cells.slice()
@@ -40,7 +37,6 @@ export function paintCell(board: Board, cell: number, kind: Cell): Board {
   return { ...board, cells }
 }
 
-/** Moves the start or the goal. The target cell becomes empty; it cannot be the other endpoint. */
 export function moveEndpoint(board: Board, which: 'start' | 'goal', to: number): Board {
   if (to === board.start || to === board.goal) return board
   const cells = board.cells.slice()

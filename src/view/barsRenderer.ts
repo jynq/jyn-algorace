@@ -8,10 +8,7 @@ export interface BarsTheme {
   sorted: string
 }
 
-/**
- * Draws the array state as bars. Knows nothing about the algorithm: it only receives the state.
- * `width` and `height` are in CSS pixels; the context already has the devicePixelRatio scale set.
- */
+/** `width` and `height` are in CSS pixels; the context is already scaled by devicePixelRatio. */
 export function drawBars(
   ctx: CanvasRenderingContext2D,
   state: Readonly<SortState>,

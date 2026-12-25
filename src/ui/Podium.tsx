@@ -4,9 +4,7 @@ import { formatInt } from './format'
 
 interface Props {
   standings: readonly Standing[]
-  /** Racer names by lane index. */
   names: string[]
-  /** What a step counts, e.g. "steps" or "visited cells" (shown in the UI, so in Polish). */
   stepsLabel: string
   bestLabel: string
 }

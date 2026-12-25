@@ -14,7 +14,6 @@ export interface GridTheme {
   goal: string
 }
 
-/** Draws the map and the search progress. The route appears only once the algorithm reaches the goal. */
 export function drawGrid(
   ctx: CanvasRenderingContext2D,
   trace: GridTrace,

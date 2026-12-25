@@ -1,18 +1,15 @@
 import { cellCost, neighbors, type Board } from './board'
 
-/** One step: the algorithm visits a cell and queues the newly discovered ones. */
 export interface Visit {
   cell: number
   discovered: number[]
 }
 
 export interface Route {
-  /** Cells from start to goal, inclusive. */
   cells: number[]
   cost: number
 }
 
-/** Describes every visited cell and finally returns the route, or null if there is none. */
 export type PathAlgorithm = (board: Board) => Generator<Visit, Route | null, void>
 
 function buildRoute(board: Board, parent: Int32Array): Route {
@@ -22,7 +19,6 @@ function buildRoute(board: Board, parent: Int32Array): Route {
   return { cells, cost: cells.slice(1).reduce((sum, c) => sum + cellCost(board, c), 0) }
 }
 
-/** Breadth-first search: a plain queue. Counts cells, not their cost. */
 export function* bfs(board: Board): Generator<Visit, Route | null, void> {
   const parent = new Int32Array(board.cells.length).fill(-1)
   parent[board.start] = board.start
@@ -46,9 +42,7 @@ export function* bfs(board: Board): Generator<Visit, Route | null, void> {
 
 interface Entry {
   cell: number
-  /** Route cost from the start plus the estimate to the goal. */
   total: number
-  /** Estimate to the goal; breaks ties in favour of cells closer to it. */
   estimate: number
   /** Insertion order, the last tie-breaker: it makes every run identical. */
   order: number
@@ -57,7 +51,6 @@ interface Entry {
 const before = (a: Entry, b: Entry) =>
   a.total !== b.total ? a.total < b.total : a.estimate !== b.estimate ? a.estimate < b.estimate : a.order < b.order
 
-/** Binary heap with the smallest element on top. */
 class MinHeap {
   private readonly items: Entry[] = []
 
@@ -93,7 +86,6 @@ class MinHeap {
   }
 }
 
-/** Dijkstra and A* are the same algorithm; only the estimated distance to the goal differs. */
 function* cheapestFirst(board: Board, estimate: (cell: number) => number): Generator<Visit, Route | null, void> {
   const size = board.cells.length
   const parent = new Int32Array(size).fill(-1)

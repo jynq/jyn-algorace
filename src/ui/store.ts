@@ -6,10 +6,7 @@ import type { GridConfig } from '../share/gridUrl'
 import { parseConfig, toggleRacer, type Mode, type ShareableConfig } from '../share/url'
 
 interface AppStore extends ShareableConfig {
-  /**
-   * Speed slider position 0..100, mapped logarithmically to 1..1000 steps/s.
-   * Separate for each mode: a race lasts as long as its slowest algorithm, so it starts faster.
-   */
+  /** Per mode: a race lasts as long as its slowest algorithm, so it starts faster. */
   speeds: Record<Mode, number>
   setMode: (mode: Mode) => void
   setAlgorithm: (algorithm: string) => void
@@ -19,7 +16,6 @@ interface AppStore extends ShareableConfig {
   setSeed: (seed: number) => void
   setSpeed: (speed: number) => void
   toggleGridAlgorithm: (id: string) => void
-  /** Generates the map anew, so it discards manual edits. */
   setGridMap: (change: Partial<Pick<GridConfig, 'map' | 'size' | 'seed'>>) => void
   editBoard: (edit: (board: Board) => Board) => void
 }

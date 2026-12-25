@@ -1,6 +1,5 @@
 import { useEffect, useRef } from 'react'
 
-/** Fits the canvas to the element size and screen density, and draws after every render and resize. */
 export function useCanvas(
   draw: (ctx: CanvasRenderingContext2D, width: number, height: number, color: (name: string) => string) => void,
 ) {
