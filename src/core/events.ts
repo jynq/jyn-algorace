@@ -1,9 +1,9 @@
-/** Zdarzenia emitowane przez algorytmy sortowania. Każde niesie numer linii pseudokodu. */
+/** Events emitted by sorting algorithms. Each one carries a pseudocode line number. */
 export type SortEvent =
   | { t: 'compare'; i: number; j: number; line: number }
   | { t: 'swap'; i: number; j: number; line: number }
   | { t: 'set'; i: number; value: number; line: number }
   | { t: 'sorted'; i: number }
 
-/** Algorytm sortowania: generator, który sortuje tablicę w miejscu i opisuje każdy krok. */
+/** A sorting algorithm: a generator that sorts the array in place and describes every step. */
 export type SortAlgorithm = (arr: number[]) => Generator<SortEvent, void, void>

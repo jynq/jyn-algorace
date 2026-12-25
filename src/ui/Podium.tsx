@@ -4,18 +4,18 @@ import { formatInt } from './format'
 
 interface Props {
   standings: readonly Standing[]
-  /** Nazwy zawodników według indeksu toru. */
+  /** Racer names by lane index. */
   names: string[]
-  /** Co liczy krok, np. „kroki” albo „odwiedzone pola”. */
+  /** What a step counts, e.g. "steps" or "visited cells" (shown in the UI, so in Polish). */
   stepsLabel: string
   bestLabel: string
 }
 
-/** Wynik wyścigu. W HTML kolejność miejsc, na ekranie zwycięzca stoi w środku (kolejność w CSS). */
+/** Race result. HTML keeps the order of places; on screen the winner stands in the middle (order set in CSS). */
 export function Podium({ standings, names, stepsLabel, bestLabel }: Props) {
   const best = standings[0].steps
 
-  // Podium pojawia się pod torami, często poza ekranem, więc przewijamy do niego na mecie.
+  // The podium appears below the lanes, often off screen, so we scroll to it at the finish.
   const ref = useRef<HTMLElement>(null)
   useEffect(() => {
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches

@@ -18,8 +18,8 @@ export function App() {
   const { mode } = store
   const speed = store.speeds[mode]
 
-  // Przeglądarki limitują replaceState (Safari: 100 razy na 10 s), a suwak rozmiaru
-  // zmienia stan przy każdym ruchu. Adres aktualizujemy dopiero, gdy wartości się uspokoją.
+  // Browsers limit replaceState (Safari: 100 times per 10 s), and the size slider
+  // changes state on every move. The address is updated only once the values settle.
   const query = serializeConfig(store)
   useEffect(() => {
     const timer = setTimeout(() => {

@@ -3,7 +3,7 @@ import { astar, bfs, dijkstra, type PathAlgorithm } from './search'
 export interface PathAlgorithmInfo {
   id: string
   name: string
-  /** Jedno zdanie o tym, jak wybiera następne pole. */
+  /** One sentence on how it picks the next cell. */
   description: string
   run: PathAlgorithm
 }

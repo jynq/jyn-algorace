@@ -3,16 +3,16 @@ import { Player } from '../engine/player'
 import type { Timeline } from '../engine/race'
 import { speedToStepsPerSecond, useAppStore } from './store'
 
-/** Napędza oś czasu przez requestAnimationFrame i obsługuje skróty klawiszowe. */
+/** Drives the timeline with requestAnimationFrame and handles keyboard shortcuts. */
 export function usePlayback(timeline: Timeline) {
   const speed = useAppStore((s) => s.speeds[s.mode])
   const playerRef = useRef(new Player())
   const [cursor, setCursor] = useState(timeline.cursor)
   const [playing, setPlaying] = useState(false)
-  /** Ile trwa animacja od początku przebiegu (liczone tylko w trakcie odtwarzania). */
+  /** How long the animation has run since the start (counted only while playing). */
   const [animationMs, setAnimationMs] = useState(0)
 
-  // Nowa konfiguracja = nowa oś czasu: wracamy na początek (wzorzec "stan z poprzedniego renderu").
+  // New configuration = new timeline: go back to the start (the "state from the previous render" pattern).
   const [shownTimeline, setShownTimeline] = useState(timeline)
   if (shownTimeline !== timeline) {
     setShownTimeline(timeline)
@@ -65,7 +65,7 @@ export function usePlayback(timeline: Timeline) {
     setPlaying((p) => !p)
   }
 
-  /** Ręczne przewinięcie zawsze zatrzymuje odtwarzanie. */
+  /** Manual seeking always stops playback. */
   const jumpTo = (target: number) => {
     setPlaying(false)
     seek(target)

@@ -1,7 +1,7 @@
 import { formatInt } from './format'
 import type { Playback } from './usePlayback'
 
-/** Przyciski odtwarzania i oś czasu, wspólne dla pojedynczego algorytmu i wyścigu. */
+/** Playback buttons and timeline, shared by the single algorithm view and the race. */
 export function Transport({ playback }: { playback: Playback }) {
   const { cursor, length, done, playing, togglePlay, jumpTo } = playback
   return (

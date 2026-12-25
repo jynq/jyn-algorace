@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 
-/** Dopasowuje canvas do rozmiaru elementu i gęstości ekranu, a rysuje po każdym renderze i zmianie rozmiaru. */
+/** Fits the canvas to the element size and screen density, and draws after every render and resize. */
 export function useCanvas(
   draw: (ctx: CanvasRenderingContext2D, width: number, height: number, color: (name: string) => string) => void,
 ) {
@@ -18,7 +18,7 @@ export function useCanvas(
     draw(ctx, width, height, (name) => css.getPropertyValue(name).trim())
   }
 
-  // ResizeObserver żyje dłużej niż jeden render, więc woła zawsze najnowszą wersję redraw.
+  // ResizeObserver outlives a single render, so it always calls the latest version of redraw.
   const redrawRef = useRef(redraw)
   useEffect(() => {
     redrawRef.current = redraw

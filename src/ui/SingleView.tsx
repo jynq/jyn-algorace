@@ -12,7 +12,7 @@ import { useAppStore } from './store'
 import { Transport } from './Transport'
 import { usePlayback } from './usePlayback'
 
-/** Jeden algorytm: animacja, liczniki i panel z wyjaśnieniem. */
+/** One algorithm: animation, counters and the explanation panel. */
 export function SingleView() {
   const { algorithm, pattern, size, seed } = useAppStore()
   const info = getSortAlgorithm(algorithm)
@@ -24,8 +24,8 @@ export function SingleView() {
   const state = trace.current
   const activeLine = state.last && state.last.t !== 'sorted' ? state.last.line : -1
 
-  // Pomiar kosztuje kilkanaście ms, więc robimy go dopiero, gdy użytkownik przestanie
-  // przesuwać suwaki. Do tego czasu pokazujemy wynik dla poprzednich ustawień jako nieaktualny.
+  // Measuring takes a dozen or so ms, so we do it only once the user stops
+  // moving the sliders. Until then the result for the previous settings is shown as outdated.
   const [measured, setMeasured] = useState<{ trace: SortTrace; ms: number } | null>(null)
   useEffect(() => {
     const timer = setTimeout(() => {

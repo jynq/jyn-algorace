@@ -8,7 +8,7 @@ export interface GridConfig {
   size: GridSize
   seed: number
   board: Board
-  /** Czy mapę zmieniono ręcznie. Wtedy link musi zawierać wszystkie pola, a nie tylko ziarno. */
+  /** Whether the map was edited by hand. If so, the link must contain all cells, not just the seed. */
   edited: boolean
 }
 
@@ -21,7 +21,7 @@ export const DEFAULT_GRID: GridConfig = {
   edited: false,
 }
 
-/** Pakuje pola po 2 bity, a bajty zapisuje w base64 bezpiecznym dla URL. */
+/** Packs cells into 2 bits each and writes the bytes as URL-safe base64. */
 function encodeCells(cells: Uint8Array): string {
   const bytes = new Uint8Array(Math.ceil(cells.length / 4))
   cells.forEach((cell, i) => {
@@ -50,12 +50,12 @@ function parseDrawnBoard(params: URLSearchParams, size: GridSize): Board | null 
   const cells = decodeCells(params.get('cells') ?? '', cols * rows)
   const start = Number(params.get('from') ?? NaN)
   const goal = Number(params.get('to') ?? NaN)
-  // Pole spoza mapy daje undefined, więc ten warunek odrzuca też złe indeksy.
+  // A cell outside the map gives undefined, so this condition also rejects bad indices.
   if (!cells || start === goal || cells[start] !== EMPTY || cells[goal] !== EMPTY) return null
   return { cols, rows, cells, start, goal }
 }
 
-/** Czyta ustawienia siatki albo zwraca null, jeśli link nie dotyczy siatki. */
+/** Reads the grid settings, or returns null if the link is not about the grid. */
 export function parseGrid(params: URLSearchParams): GridConfig | null {
   const requested = new Set(params.get('path')?.split(','))
   const algorithms = [...requested].filter((id) => PATH_ALGORITHMS.some((a) => a.id === id))

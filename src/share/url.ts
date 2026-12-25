@@ -7,9 +7,9 @@ export type Mode = 'single' | 'race' | 'grid'
 
 export interface ShareableConfig {
   mode: Mode
-  /** Algorytm w widoku pojedynczym. */
+  /** Algorithm in the single view. */
   algorithm: string
-  /** Zawodnicy wyścigu, w kolejności torów. */
+  /** Racers, in lane order. */
   racers: string[]
   pattern: InputPattern
   size: number
@@ -34,10 +34,10 @@ export const MAX_RACERS = 4
 
 const isAlgorithm = (id: string | null) => SORT_ALGORITHMS.some((a) => a.id === id)
 
-/** Czyta konfigurację z parametrów URL; błędne lub brakujące wartości zastępuje domyślnymi. */
+/** Reads the configuration from URL parameters; invalid or missing values fall back to defaults. */
 export function parseConfig(search: string): ShareableConfig {
   const params = new URLSearchParams(search)
-  // `size` i `seed` w linku do siatki dotyczą mapy, więc sortowania dostają wartości domyślne.
+  // In a grid link `size` and `seed` describe the map, so sorting gets the default values.
   const grid = parseGrid(params)
   if (grid) return { ...DEFAULT_CONFIG, mode: 'grid', grid }
 
@@ -60,12 +60,12 @@ export function parseConfig(search: string): ShareableConfig {
 
 export function serializeConfig(config: ShareableConfig): string {
   if (config.mode === 'grid') return serializeGrid(config.grid)
-  // Identyfikatory algorytmów są bezpieczne w URL, a URLSearchParams zamieniłby przecinki na %2C.
+  // Algorithm ids are URL-safe, and URLSearchParams would turn the commas into %2C.
   const who = config.mode === 'race' ? `race=${config.racers.join(',')}` : `algo=${config.algorithm}`
   return `?${who}&data=${config.pattern}&n=${config.size}&seed=${config.seed}`
 }
 
-/** Dodaje lub usuwa algorytm. Zmiana, która wyszłaby poza dozwoloną liczbę, nic nie robi. */
+/** Adds or removes an algorithm. A change that would leave the allowed count range does nothing. */
 export function toggleRacer(racers: string[], id: string, min = MIN_RACERS): string[] {
   const next = racers.includes(id) ? racers.filter((r) => r !== id) : [...racers, id]
   return next.length < min || next.length > MAX_RACERS ? racers : next

@@ -22,7 +22,7 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm test
-      # Na GitHub Pages aplikacja działa pod /<nazwa-repo>/.
+      # On GitHub Pages the app is served from /<repo-name>/.
       - run: npm run build -- --base=/${{ github.event.repository.name }}/
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -14,7 +14,7 @@ export interface GridTheme {
   goal: string
 }
 
-/** Rysuje mapę i postęp przeszukiwania. Droga pojawia się dopiero, gdy algorytm dotrze do celu. */
+/** Draws the map and the search progress. The route appears only once the algorithm reaches the goal. */
 export function drawGrid(
   ctx: CanvasRenderingContext2D,
   trace: GridTrace,
@@ -39,7 +39,7 @@ export function drawGrid(
     if (cells[c] === EMPTY) fillCell(c, theme.background)
     if (cells[c] === MUD) fillCell(c, theme.mud)
     if (marks[c] === 0) continue
-    // Na błocie znacznik jest mniejszy, żeby było widać, po czym algorytm idzie.
+    // On mud the marker is smaller, so that the terrain under it stays visible.
     const inset = cells[c] === MUD ? size * 0.22 : 0
     if (marks[c] === FRONTIER) fillCell(c, theme.frontier, inset)
     if (marks[c] === VISITED) {

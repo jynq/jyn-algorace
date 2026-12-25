@@ -376,7 +376,7 @@ button.primary {
   margin-top: auto;
 }
 
-/* Wyścig */
+/* Race */
 
 .modes,
 .racers div {
@@ -572,7 +572,7 @@ button.primary {
   font-size: 0.85rem;
 }
 
-/* Drugi zawodnik staje po lewej stronie zwycięzcy. */
+/* The runner-up stands to the left of the winner. */
 .podium li:nth-child(2) {
   order: -1;
 }

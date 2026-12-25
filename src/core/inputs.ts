@@ -11,7 +11,7 @@ export const INPUT_PATTERNS: { id: InputPattern; label: string }[] = [
   { id: 'organ', label: 'Organy' },
 ]
 
-/** Generuje n wartości z zakresu 1..n według wzorca. Wynik zależy tylko od (pattern, n, seed). */
+/** Generates n values in the range 1..n following a pattern. The result depends only on (pattern, n, seed). */
 export function generateInput(pattern: InputPattern, n: number, seed: number): number[] {
   const rng = createRng(seed)
   const ascending = Array.from({ length: n }, (_, i) => i + 1)
