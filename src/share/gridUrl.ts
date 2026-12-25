@@ -21,7 +21,6 @@ export const DEFAULT_GRID: GridConfig = {
   edited: false,
 }
 
-/** Packs cells into 2 bits each and writes the bytes as URL-safe base64. */
 function encodeCells(cells: Uint8Array): string {
   const bytes = new Uint8Array(Math.ceil(cells.length / 4))
   cells.forEach((cell, i) => {
@@ -55,7 +54,6 @@ function parseDrawnBoard(params: URLSearchParams, size: GridSize): Board | null 
   return { cols, rows, cells, start, goal }
 }
 
-/** Reads the grid settings, or returns null if the link is not about the grid. */
 export function parseGrid(params: URLSearchParams): GridConfig | null {
   const requested = new Set(params.get('path')?.split(','))
   const algorithms = [...requested].filter((id) => PATH_ALGORITHMS.some((a) => a.id === id))

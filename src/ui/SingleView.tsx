@@ -12,7 +12,6 @@ import { useAppStore } from './store'
 import { Transport } from './Transport'
 import { usePlayback } from './usePlayback'
 
-/** One algorithm: animation, counters and the explanation panel. */
 export function SingleView() {
   const { algorithm, pattern, size, seed } = useAppStore()
   const info = getSortAlgorithm(algorithm)

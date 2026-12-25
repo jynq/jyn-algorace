@@ -18,7 +18,6 @@ const TOOLS: { id: Cell; label: string }[] = [
   { id: EMPTY, label: 'Gumka' },
 ]
 
-/** A*, Dijkstra and BFS look for a route on the same map, which can be edited with the mouse. */
 export function GridView() {
   const { algorithms, board, edited } = useAppStore((s) => s.grid)
   const editBoard = useAppStore((s) => s.editBoard)

@@ -376,8 +376,6 @@ button.primary {
   margin-top: auto;
 }
 
-/* Race */
-
 .modes,
 .racers div {
   display: flex;
@@ -572,7 +570,6 @@ button.primary {
   font-size: 0.85rem;
 }
 
-/* The runner-up stands to the left of the winner. */
 .podium li:nth-child(2) {
   order: -1;
 }

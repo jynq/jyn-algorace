@@ -10,7 +10,6 @@ export const quickPseudocode = [
   '  quickSort(lo, i-1); quickSort(i+1, hi)',
 ]
 
-/** Quicksort with the Lomuto partition scheme (pivot = last element). */
 export function* quickSort(a: number[]): Generator<SortEvent, void, void> {
   yield* sortRange(a, 0, a.length - 1)
 }

@@ -86,7 +86,6 @@ function isPassable(board: Board): boolean {
   }
 }
 
-/** Generates a map that is always passable. The result depends only on (kind, size, seed). */
 export function generateBoard(kind: MapKind, size: GridSize, seed: number): Board {
   const { cols, rows } = gridDimensions(size)
   const rng = createRng(seed)

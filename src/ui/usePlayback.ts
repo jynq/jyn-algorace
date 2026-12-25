@@ -3,13 +3,11 @@ import { Player } from '../engine/player'
 import type { Timeline } from '../engine/race'
 import { speedToStepsPerSecond, useAppStore } from './store'
 
-/** Drives the timeline with requestAnimationFrame and handles keyboard shortcuts. */
 export function usePlayback(timeline: Timeline) {
   const speed = useAppStore((s) => s.speeds[s.mode])
   const playerRef = useRef(new Player())
   const [cursor, setCursor] = useState(timeline.cursor)
   const [playing, setPlaying] = useState(false)
-  /** How long the animation has run since the start (counted only while playing). */
   const [animationMs, setAnimationMs] = useState(0)
 
   // New configuration = new timeline: go back to the start (the "state from the previous render" pattern).
@@ -65,7 +63,6 @@ export function usePlayback(timeline: Timeline) {
     setPlaying((p) => !p)
   }
 
-  /** Manual seeking always stops playback. */
   const jumpTo = (target: number) => {
     setPlaying(false)
     seek(target)

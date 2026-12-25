@@ -1,8 +1,3 @@
-/**
- * Browser-independent playback clock. The view calls `tick(dtMs)` from requestAnimationFrame
- * and Player says how many steps to add. At low speed one step lasts several frames,
- * at high speed one frame covers many steps.
- */
 export class Player {
   playing = false
   private carry = 0
@@ -22,7 +17,6 @@ export class Player {
     this.carry = 0
   }
 
-  /** Returns the number of whole steps to perform in this frame. */
   tick(dtMs: number): number {
     if (!this.playing) return 0
     // The cap prevents a jump after returning to a background tab.

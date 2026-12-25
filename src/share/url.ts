@@ -7,9 +7,7 @@ export type Mode = 'single' | 'race' | 'grid'
 
 export interface ShareableConfig {
   mode: Mode
-  /** Algorithm in the single view. */
   algorithm: string
-  /** Racers, in lane order. */
   racers: string[]
   pattern: InputPattern
   size: number
@@ -34,7 +32,6 @@ export const MAX_RACERS = 4
 
 const isAlgorithm = (id: string | null) => SORT_ALGORITHMS.some((a) => a.id === id)
 
-/** Reads the configuration from URL parameters; invalid or missing values fall back to defaults. */
 export function parseConfig(search: string): ShareableConfig {
   const params = new URLSearchParams(search)
   // In a grid link `size` and `seed` describe the map, so sorting gets the default values.
@@ -65,7 +62,6 @@ export function serializeConfig(config: ShareableConfig): string {
   return `?${who}&data=${config.pattern}&n=${config.size}&seed=${config.seed}`
 }
 
-/** Adds or removes an algorithm. A change that would leave the allowed count range does nothing. */
 export function toggleRacer(racers: string[], id: string, min = MIN_RACERS): string[] {
   const next = racers.includes(id) ? racers.filter((r) => r !== id) : [...racers, id]
   return next.length < min || next.length > MAX_RACERS ? racers : next

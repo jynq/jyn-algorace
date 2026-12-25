@@ -12,7 +12,6 @@ interface Props {
   onEdit: (edit: (board: Board) => Board) => void
 }
 
-/** A map that can be drawn on and whose start and goal can be dragged. */
 export function GridCanvas({ trace, version, tool, onEdit }: Props) {
   const { board } = trace
   const strokeRef = useRef<{ what: 'start' | 'goal' | Cell; last: number } | null>(null)
