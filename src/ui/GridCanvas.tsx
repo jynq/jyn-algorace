@@ -6,13 +6,13 @@ import { useCanvas } from './useCanvas'
 
 interface Props {
   trace: GridTrace
-  /** Zmienia się przy każdym kroku, żeby wymusić przerysowanie. */
+  /** Changes on every step to force a redraw. */
   version: number
   tool: Cell
   onEdit: (edit: (board: Board) => Board) => void
 }
 
-/** Mapa, po której można rysować i na której można przeciągać start i cel. */
+/** A map that can be drawn on and whose start and goal can be dragged. */
 export function GridCanvas({ trace, version, tool, onEdit }: Props) {
   const { board } = trace
   const strokeRef = useRef<{ what: 'start' | 'goal' | Cell; last: number } | null>(null)
@@ -48,7 +48,7 @@ export function GridCanvas({ trace, version, tool, onEdit }: Props) {
       strokeRef.current = { what: cell === board.start ? 'start' : 'goal', last: cell }
       return
     }
-    // Rozpoczęcie na polu tego samego rodzaju wymazuje, więc pomyłkę cofa ten sam gest.
+    // Starting on a cell of the same kind erases it, so the same gesture undoes a mistake.
     const what = board.cells[cell] === tool ? EMPTY : tool
     strokeRef.current = { what, last: cell }
     onEdit((b) => paintCell(b, cell, what))

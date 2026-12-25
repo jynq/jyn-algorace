@@ -3,7 +3,7 @@ export const WALL = 1
 export const MUD = 2
 export type Cell = typeof EMPTY | typeof WALL | typeof MUD
 
-/** Mapa z polami numerowanymi wierszami: pole (x, y) ma indeks y * cols + x. */
+/** A map with cells numbered row by row: cell (x, y) has index y * cols + x. */
 export interface Board {
   readonly cols: number
   readonly rows: number
@@ -14,12 +14,12 @@ export interface Board {
 
 export const MUD_COST = 5
 
-/** Koszt wejścia na pole. */
+/** Cost of entering a cell. */
 export function cellCost(board: Board, cell: number): number {
   return board.cells[cell] === MUD ? MUD_COST : 1
 }
 
-/** Sąsiedzi pola w czterech kierunkach, bez ścian. */
+/** Neighbours of a cell in four directions, walls excluded. */
 export function neighbors(board: Board, cell: number): number[] {
   const { cols, rows, cells } = board
   const x = cell % cols
@@ -32,7 +32,7 @@ export function neighbors(board: Board, cell: number): number[] {
   return out
 }
 
-/** Zwraca nową mapę z zamalowanym polem albo tę samą, jeśli nic się nie zmienia. */
+/** Returns a new map with the cell painted, or the same map if nothing changes. */
 export function paintCell(board: Board, cell: number, kind: Cell): Board {
   if (cell === board.start || cell === board.goal || board.cells[cell] === kind) return board
   const cells = board.cells.slice()
@@ -40,7 +40,7 @@ export function paintCell(board: Board, cell: number, kind: Cell): Board {
   return { ...board, cells }
 }
 
-/** Przenosi start albo cel. Pole docelowe staje się puste; na drugi koniec trasy wejść nie można. */
+/** Moves the start or the goal. The target cell becomes empty; it cannot be the other endpoint. */
 export function moveEndpoint(board: Board, which: 'start' | 'goal', to: number): Board {
   if (to === board.start || to === board.goal) return board
   const cells = board.cells.slice()
@@ -48,7 +48,7 @@ export function moveEndpoint(board: Board, which: 'start' | 'goal', to: number):
   return { ...board, cells, [which]: to }
 }
 
-/** Pola na odcinku między dwoma polami (Bresenham): szybki ruch myszką przeskakuje pola. */
+/** Cells on the segment between two cells (Bresenham): a fast mouse move skips cells. */
 export function lineCells(board: Board, from: number, to: number): number[] {
   const { cols } = board
   let x = from % cols

@@ -1,18 +1,18 @@
 import { cellCost, neighbors, type Board } from './board'
 
-/** Jeden krok: algorytm odwiedza pole i dopisuje do kolejki nowo odkryte. */
+/** One step: the algorithm visits a cell and queues the newly discovered ones. */
 export interface Visit {
   cell: number
   discovered: number[]
 }
 
 export interface Route {
-  /** Pola od startu do celu włącznie. */
+  /** Cells from start to goal, inclusive. */
   cells: number[]
   cost: number
 }
 
-/** Opisuje każde odwiedzone pole, a na końcu zwraca drogę albo null, gdy jej nie ma. */
+/** Describes every visited cell and finally returns the route, or null if there is none. */
 export type PathAlgorithm = (board: Board) => Generator<Visit, Route | null, void>
 
 function buildRoute(board: Board, parent: Int32Array): Route {
@@ -22,7 +22,7 @@ function buildRoute(board: Board, parent: Int32Array): Route {
   return { cells, cost: cells.slice(1).reduce((sum, c) => sum + cellCost(board, c), 0) }
 }
 
-/** Przeszukiwanie wszerz: zwykła kolejka. Liczy pola, a nie ich koszt. */
+/** Breadth-first search: a plain queue. Counts cells, not their cost. */
 export function* bfs(board: Board): Generator<Visit, Route | null, void> {
   const parent = new Int32Array(board.cells.length).fill(-1)
   parent[board.start] = board.start
@@ -46,18 +46,18 @@ export function* bfs(board: Board): Generator<Visit, Route | null, void> {
 
 interface Entry {
   cell: number
-  /** Koszt drogi od startu plus szacunek do celu. */
+  /** Route cost from the start plus the estimate to the goal. */
   total: number
-  /** Szacunek do celu, rozstrzyga remisy na korzyść pól bliższych celu. */
+  /** Estimate to the goal; breaks ties in favour of cells closer to it. */
   estimate: number
-  /** Kolejność dodania, ostatni sposób na remis: dzięki niej przebieg jest zawsze taki sam. */
+  /** Insertion order, the last tie-breaker: it makes every run identical. */
   order: number
 }
 
 const before = (a: Entry, b: Entry) =>
   a.total !== b.total ? a.total < b.total : a.estimate !== b.estimate ? a.estimate < b.estimate : a.order < b.order
 
-/** Kopiec binarny z najmniejszym elementem na szczycie. */
+/** Binary heap with the smallest element on top. */
 class MinHeap {
   private readonly items: Entry[] = []
 
@@ -93,7 +93,7 @@ class MinHeap {
   }
 }
 
-/** Dijkstra i A* to ten sam algorytm, różni je tylko szacunek odległości do celu. */
+/** Dijkstra and A* are the same algorithm; only the estimated distance to the goal differs. */
 function* cheapestFirst(board: Board, estimate: (cell: number) => number): Generator<Visit, Route | null, void> {
   const size = board.cells.length
   const parent = new Int32Array(size).fill(-1)
@@ -109,7 +109,7 @@ function* cheapestFirst(board: Board, estimate: (cell: number) => number): Gener
   push(board.start)
   for (let entry = heap.pop(); entry; entry = heap.pop()) {
     const { cell } = entry
-    // To samo pole mogło trafić do kopca kilka razy; liczy się tylko najtańszy wpis.
+    // The same cell may have entered the heap several times; only the cheapest entry counts.
     if (visited[cell]) continue
     visited[cell] = 1
     const discovered: number[] = []
@@ -131,7 +131,7 @@ function* cheapestFirst(board: Board, estimate: (cell: number) => number): Gener
 
 export const dijkstra: PathAlgorithm = (board) => cheapestFirst(board, () => 0)
 
-/** Szacunek to odległość w pionie i poziomie: nigdy nie zawyża, więc droga jest najtańsza. */
+/** The estimate is the vertical plus horizontal distance: it never overestimates, so the route is the cheapest. */
 export const astar: PathAlgorithm = (board) => {
   const gx = board.goal % board.cols
   const gy = Math.floor(board.goal / board.cols)

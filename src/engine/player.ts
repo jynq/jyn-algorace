@@ -1,7 +1,7 @@
 /**
- * Zegar odtwarzania niezależny od przeglądarki. Widok woła `tick(dtMs)` z requestAnimationFrame,
- * a Player mówi, ile kroków ma przybyć. Przy małej prędkości jeden krok trwa kilka klatek,
- * przy dużej jedna klatka obejmuje wiele kroków.
+ * Browser-independent playback clock. The view calls `tick(dtMs)` from requestAnimationFrame
+ * and Player says how many steps to add. At low speed one step lasts several frames,
+ * at high speed one frame covers many steps.
  */
 export class Player {
   playing = false
@@ -22,10 +22,10 @@ export class Player {
     this.carry = 0
   }
 
-  /** Zwraca liczbę całych kroków do wykonania w tej klatce. */
+  /** Returns the number of whole steps to perform in this frame. */
   tick(dtMs: number): number {
     if (!this.playing) return 0
-    // Ograniczenie chroni przed skokiem po powrocie do karty w tle.
+    // The cap prevents a jump after returning to a background tab.
     const dt = Math.min(dtMs, 250)
     this.carry += (dt * this.stepsPerSecond) / 1000
     const steps = Math.floor(this.carry)

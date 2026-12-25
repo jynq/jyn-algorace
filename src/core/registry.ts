@@ -7,15 +7,15 @@ import { quickPseudocode, quickSort } from './sorting/quick'
 import { selectionPseudocode, selectionSort } from './sorting/selection'
 
 export interface SortExplanation {
-  /** Jedno zdanie z codziennego życia, które oddaje ideę. */
+  /** One everyday-life sentence that captures the idea. */
   analogy: string
-  /** Kolejne kroki prostym językiem. */
+  /** Successive steps in plain language. */
   steps: string[]
-  /** Kiedy algorytm sprawdza się dobrze. */
+  /** When the algorithm works well. */
   goodFor: string
-  /** Kiedy lepiej wybrać coś innego. */
+  /** When to choose something else. */
   weakAt: string
-  /** Na co patrzeć podczas animacji. */
+  /** What to look at during the animation. */
   watchFor: string
   complexity: { best: string; average: string; worst: string; memory: string }
   stable: boolean

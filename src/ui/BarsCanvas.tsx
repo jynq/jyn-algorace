@@ -5,7 +5,7 @@ import { useCanvas } from './useCanvas'
 interface Props {
   state: Readonly<SortState>
   maxValue: number
-  /** Zmienia się przy każdym kroku, żeby wymusić przerysowanie. */
+  /** Changes on every step to force a redraw. */
   version: number
 }
 

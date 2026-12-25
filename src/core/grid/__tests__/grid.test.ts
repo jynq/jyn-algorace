@@ -5,7 +5,7 @@ import { GRID_SIZES, generateBoard, MAP_KINDS } from '../maps'
 import { PATH_ALGORITHMS, getPathAlgorithm } from '../registry'
 import type { Route } from '../search'
 
-/** Rysunek mapy: S start, G cel, # ściana, ~ błoto. */
+/** Map drawing: S start, G goal, # wall, ~ mud. */
 function board(...lines: string[]): Board {
   const text = lines.join('')
   return {
@@ -27,7 +27,7 @@ function solve(id: string, b: Board): { visited: number[]; route: Route | null }
   }
 }
 
-/** Niezależny wzorzec: relaksacja wszystkich pól aż do ustabilizowania (Bellman-Ford). */
+/** Independent reference: relax all cells until nothing changes (Bellman-Ford). */
 function cheapest(b: Board, cost: (cell: number) => number): number {
   const dist = Array.from(b.cells, () => Infinity)
   dist[b.start] = 0

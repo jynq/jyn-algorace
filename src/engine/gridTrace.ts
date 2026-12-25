@@ -2,17 +2,17 @@ import type { Board } from '../core/grid/board'
 import type { PathAlgorithm, Route, Visit } from '../core/grid/search'
 
 export const UNSEEN = 0
-/** Odkryte, czeka w kolejce. */
+/** Discovered, waiting in the queue. */
 export const FRONTIER = 1
 export const VISITED = 2
 
-/** Zapis przeszukiwania mapy. Krok to jedno odwiedzone pole, więc długość to liczba odwiedzonych pól. */
+/** Recording of a map search. A step is one visited cell, so the length is the number of visited cells. */
 export class GridTrace {
   readonly board: Board
   readonly route: Route | null
-  /** Stan każdego pola po `cursor` krokach. */
+  /** State of every cell after `cursor` steps. */
   readonly marks: Uint8Array
-  /** Numer kroku, w którym pole odwiedzono; 0, jeśli jeszcze nie. */
+  /** Number of the step in which the cell was visited; 0 if not yet. */
   readonly order: Uint16Array
   private readonly visits: Visit[] = []
   private cursorValue = 0
@@ -39,7 +39,7 @@ export class GridTrace {
     return this.cursorValue
   }
 
-  /** Mapa ma najwyżej kilka tysięcy pól, więc przewijanie wstecz to po prostu odtworzenie od początku. */
+  /** A map has a few thousand cells at most, so seeking backwards simply replays from the beginning. */
   seek(target: number): void {
     const to = Math.max(0, Math.min(this.length, Math.floor(target)))
     if (to < this.cursorValue) {

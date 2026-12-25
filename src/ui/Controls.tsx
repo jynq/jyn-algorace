@@ -14,7 +14,7 @@ interface PickerProps {
   onToggle: (id: string) => void
 }
 
-/** Przyciski wyboru kilku algorytmów. Blokuje te, których zmiana wyszłaby poza dozwoloną liczbę. */
+/** Buttons for choosing several algorithms. Disables those whose change would leave the allowed count range. */
 function AlgorithmPicker({ label, options, selected, min, max, onToggle }: PickerProps) {
   return (
     <div className="racers" role="group" aria-label="Wybór algorytmów">
@@ -80,7 +80,7 @@ function SeedInput({ value, title, onChange }: { value: number; title: string; o
   )
 }
 
-/** Ustawienia sortowania: jeden algorytm albo zawodnicy wyścigu, dane i ich rozmiar. */
+/** Sorting settings: one algorithm or the racers, the data and its size. */
 export function SortControls() {
   const store = useAppStore()
   return (
@@ -118,7 +118,7 @@ export function SortControls() {
   )
 }
 
-/** Ustawienia siatki: algorytmy i mapa. */
+/** Grid settings: algorithms and map. */
 export function GridControls() {
   const { grid, toggleGridAlgorithm, setGridMap } = useAppStore()
   return (

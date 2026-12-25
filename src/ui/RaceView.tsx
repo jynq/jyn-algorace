@@ -12,7 +12,7 @@ import { useAppStore } from './store'
 import { Transport } from './Transport'
 import { usePlayback } from './usePlayback'
 
-/** Wyścig 2–4 algorytmów na tych samych danych, ze wspólnym sterowaniem. */
+/** A race of 2–4 algorithms on the same data, with shared controls. */
 export function RaceView() {
   const { racers, pattern, size, seed } = useAppStore()
   const infos = useMemo(() => racers.map(getSortAlgorithm), [racers])

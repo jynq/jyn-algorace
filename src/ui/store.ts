@@ -7,8 +7,8 @@ import { parseConfig, toggleRacer, type Mode, type ShareableConfig } from '../sh
 
 interface AppStore extends ShareableConfig {
   /**
-   * Pozycja suwaka prędkości 0..100, przeliczana logarytmicznie na 1..1000 kroków/s.
-   * Osobna dla każdego trybu: wyścig trwa tyle, co najwolniejszy algorytm, więc startuje szybciej.
+   * Speed slider position 0..100, mapped logarithmically to 1..1000 steps/s.
+   * Separate for each mode: a race lasts as long as its slowest algorithm, so it starts faster.
    */
   speeds: Record<Mode, number>
   setMode: (mode: Mode) => void
@@ -19,7 +19,7 @@ interface AppStore extends ShareableConfig {
   setSeed: (seed: number) => void
   setSpeed: (speed: number) => void
   toggleGridAlgorithm: (id: string) => void
-  /** Generuje mapę od nowa, więc usuwa ręczne zmiany. */
+  /** Generates the map anew, so it discards manual edits. */
   setGridMap: (change: Partial<Pick<GridConfig, 'map' | 'size' | 'seed'>>) => void
   editBoard: (edit: (board: Board) => Board) => void
 }

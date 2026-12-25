@@ -9,8 +9,8 @@ export interface BarsTheme {
 }
 
 /**
- * Rysuje stan tablicy jako słupki. Nie wie nic o algorytmie: dostaje tylko stan.
- * `width` i `height` są w pikselach CSS; kontekst ma już ustawioną skalę devicePixelRatio.
+ * Draws the array state as bars. Knows nothing about the algorithm: it only receives the state.
+ * `width` and `height` are in CSS pixels; the context already has the devicePixelRatio scale set.
  */
 export function drawBars(
   ctx: CanvasRenderingContext2D,

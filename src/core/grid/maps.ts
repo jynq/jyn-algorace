@@ -12,7 +12,7 @@ export const MAP_KINDS: { id: MapKind; label: string }[] = [
   { id: 'empty', label: 'Pusta' },
 ]
 
-/** Wymiary są nieparzyste, bo korytarze labiryntu leżą na nieparzystych polach. */
+/** Dimensions are odd because maze corridors lie on odd cells. */
 export const GRID_SIZES: { id: GridSize; label: string; cols: number; rows: number }[] = [
   { id: 's', label: 'Mała (21 × 13)', cols: 21, rows: 13 },
   { id: 'm', label: 'Średnia (35 × 21)', cols: 35, rows: 21 },
@@ -24,7 +24,7 @@ export function gridDimensions(size: GridSize): { cols: number; rows: number } {
   return { cols, rows }
 }
 
-/** Labirynt metodą drążenia z powrotami, z kilkoma dodatkowymi przejściami, żeby dróg było więcej niż jedna. */
+/** Maze carved by backtracking, with a few extra openings so that there is more than one route. */
 function carveMaze(cells: Uint8Array, cols: number, rows: number, rng: () => number): void {
   cells.fill(WALL)
   const first = cols + 1
@@ -86,7 +86,7 @@ function isPassable(board: Board): boolean {
   }
 }
 
-/** Generuje mapę, którą zawsze da się przejść. Wynik zależy tylko od (kind, size, seed). */
+/** Generates a map that is always passable. The result depends only on (kind, size, seed). */
 export function generateBoard(kind: MapKind, size: GridSize, seed: number): Board {
   const { cols, rows } = gridDimensions(size)
   const rng = createRng(seed)
