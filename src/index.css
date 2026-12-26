@@ -60,6 +60,28 @@ select {
   gap: 16px;
 }
 
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.logo {
+  padding-right: 20px;
+  border-right: 1px solid var(--border);
+  color: var(--text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 2.4;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.logo:hover {
+  color: var(--accent-2);
+}
+
 .header h1 {
   margin: 0;
   font-size: 2rem;
@@ -129,6 +151,8 @@ button:hover {
   border-color: var(--accent);
 }
 
+a:focus-visible,
+summary:focus-visible,
 button:focus-visible,
 select:focus-visible,
 input:focus-visible {
@@ -624,6 +648,17 @@ button.primary {
 @media (max-width: 600px) {
   .app {
     padding: 12px;
+  }
+
+  .brand {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .logo {
+    padding-right: 0;
+    border-right: 0;
   }
 
   .viz {

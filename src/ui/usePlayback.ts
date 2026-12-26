@@ -10,7 +10,6 @@ export function usePlayback(timeline: Timeline) {
   const [playing, setPlaying] = useState(false)
   const [animationMs, setAnimationMs] = useState(0)
 
-  // New configuration = new timeline: go back to the start (the "state from the previous render" pattern).
   const [shownTimeline, setShownTimeline] = useState(timeline)
   if (shownTimeline !== timeline) {
     setShownTimeline(timeline)
@@ -68,20 +67,39 @@ export function usePlayback(timeline: Timeline) {
     seek(target)
   }
 
+  const clickedRef = useRef<Element | null>(null)
   useEffect(() => {
+    const onPointerDown = (e: PointerEvent) => {
+      clickedRef.current = e.target instanceof Element ? e.target.closest('button, summary') : null
+    }
     const onKey = (e: KeyboardEvent) => {
-      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement) return
+      if (e.code === 'Tab') clickedRef.current = null
+      if (e.altKey || e.ctrlKey || e.metaKey) return
+      const target = e.target instanceof HTMLElement ? e.target : document.body
+      const isSlider = target instanceof HTMLInputElement && target.type === 'range'
+      if (target instanceof HTMLSelectElement || (target instanceof HTMLInputElement && !isSlider)) return
       if (e.code === 'Space') {
+        const control = target.closest<HTMLElement>('button, summary')
+        // Space presses a control reached with the keyboard, but after a mouse click it should still play.
+        if (control && control !== clickedRef.current) return
         e.preventDefault()
+        if (e.repeat) return
+        control?.blur()
         togglePlay()
+      } else if (isSlider) {
+        return
       } else if (e.code === 'ArrowRight') {
         jumpTo(timeline.cursor + 1)
       } else if (e.code === 'ArrowLeft') {
         jumpTo(timeline.cursor - 1)
       }
     }
+    window.addEventListener('pointerdown', onPointerDown)
     window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    return () => {
+      window.removeEventListener('pointerdown', onPointerDown)
+      window.removeEventListener('keydown', onKey)
+    }
   })
 
   return { cursor, length: timeline.length, done: cursor >= timeline.length, animationMs, playing, togglePlay, jumpTo }

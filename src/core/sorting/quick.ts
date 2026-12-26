@@ -11,15 +11,22 @@ export const quickPseudocode = [
 ]
 
 export function* quickSort(a: number[]): Generator<SortEvent, void, void> {
-  yield* sortRange(a, 0, a.length - 1)
+  // Explicit stack: on sorted data nested yield* goes n levels deep and every event passes through all of them.
+  const ranges: [number, number][] = [[0, a.length - 1]]
+  for (let range = ranges.pop(); range; range = ranges.pop()) {
+    const [lo, hi] = range
+    if (lo > hi) continue
+    if (lo === hi) {
+      yield { t: 'sorted', i: lo }
+      continue
+    }
+    const pivotIndex = yield* partition(a, lo, hi)
+    yield { t: 'sorted', i: pivotIndex }
+    ranges.push([pivotIndex + 1, hi], [lo, pivotIndex - 1])
+  }
 }
 
-function* sortRange(a: number[], lo: number, hi: number): Generator<SortEvent, void, void> {
-  if (lo > hi) return
-  if (lo === hi) {
-    yield { t: 'sorted', i: lo }
-    return
-  }
+function* partition(a: number[], lo: number, hi: number): Generator<SortEvent, number, void> {
   const pivot = a[hi]
   let i = lo
   for (let j = lo; j < hi; j++) {
@@ -36,7 +43,5 @@ function* sortRange(a: number[], lo: number, hi: number): Generator<SortEvent, v
     ;[a[i], a[hi]] = [a[hi], a[i]]
     yield { t: 'swap', i, j: hi, line: 5 }
   }
-  yield { t: 'sorted', i }
-  yield* sortRange(a, lo, i - 1)
-  yield* sortRange(a, i + 1, hi)
+  return i
 }

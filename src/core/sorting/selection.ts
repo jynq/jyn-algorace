@@ -6,7 +6,7 @@ export const selectionPseudocode = [
   '  for j = i+1 .. n-1',
   '    if a[j] < a[min]: min = j',
   '  swap(a[i], a[min])',
-  '  a[i] jest na swoim miejscu',
+  '  a[i] is in its final place',
 ]
 
 export function* selectionSort(a: number[]): Generator<SortEvent, void, void> {

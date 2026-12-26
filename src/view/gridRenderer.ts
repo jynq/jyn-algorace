@@ -38,7 +38,6 @@ export function drawGrid(
     if (cells[c] === EMPTY) fillCell(c, theme.background)
     if (cells[c] === MUD) fillCell(c, theme.mud)
     if (marks[c] === 0) continue
-    // On mud the marker is smaller, so that the terrain under it stays visible.
     const inset = cells[c] === MUD ? size * 0.22 : 0
     if (marks[c] === FRONTIER) fillCell(c, theme.frontier, inset)
     if (marks[c] === VISITED) {
