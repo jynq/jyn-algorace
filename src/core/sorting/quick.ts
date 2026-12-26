@@ -6,11 +6,10 @@ export const quickPseudocode = [
   '  pivot = a[hi]; i = lo',
   '  for j = lo .. hi-1',
   '    if a[j] < pivot: swap(a[i], a[j]); i++',
-  '  swap(a[i], a[hi])  // pivot na miejscu',
+  '  swap(a[i], a[hi])  // pivot in place',
   '  quickSort(lo, i-1); quickSort(i+1, hi)',
 ]
 
-/** Quicksort ze schematem podziału Lomuto (pivot = ostatni element). */
 export function* quickSort(a: number[]): Generator<SortEvent, void, void> {
   yield* sortRange(a, 0, a.length - 1)
 }

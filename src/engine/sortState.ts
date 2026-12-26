@@ -6,12 +6,10 @@ export interface SortCounters {
   writes: number
 }
 
-/** Stan tablicy po zastosowaniu pewnej liczby zdarzeń. Tylko dane, zero rysowania. */
 export interface SortState {
   values: number[]
   sorted: Uint8Array
   counters: SortCounters
-  /** Ostatnie zastosowane zdarzenie, widok używa go do podświetlenia. */
   last: SortEvent | null
 }
 

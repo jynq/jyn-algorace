@@ -1,6 +1,6 @@
 {
-  // Rdzeń algorytmów i silnik odtwarzania nie mogą dotykać przeglądarki:
-  // brak biblioteki DOM sprawia, że użycie window/document nie skompiluje się.
+  // The algorithm core and the playback engine must not touch the browser:
+  // without the DOM library, any use of window/document fails to compile.
   "compilerOptions": {
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.pure.tsbuildinfo",
     "target": "es2023",

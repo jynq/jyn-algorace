@@ -8,10 +8,7 @@ export interface BarsTheme {
   sorted: string
 }
 
-/**
- * Rysuje stan tablicy jako słupki. Nie wie nic o algorytmie: dostaje tylko stan.
- * `width` i `height` są w pikselach CSS; kontekst ma już ustawioną skalę devicePixelRatio.
- */
+/** `width` and `height` are in CSS pixels; the context is already scaled by devicePixelRatio. */
 export function drawBars(
   ctx: CanvasRenderingContext2D,
   state: Readonly<SortState>,
