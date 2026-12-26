@@ -9,7 +9,6 @@ export class GridTrace {
   readonly board: Board
   readonly route: Route | null
   readonly marks: Uint8Array
-  /** Number of the step in which the cell was visited; 0 if not yet. */
   readonly order: Uint16Array
   private readonly visits: Visit[] = []
   private cursorValue = 0
@@ -36,7 +35,6 @@ export class GridTrace {
     return this.cursorValue
   }
 
-  /** A map has a few thousand cells at most, so seeking backwards simply replays from the beginning. */
   seek(target: number): void {
     const to = Math.max(0, Math.min(this.length, Math.floor(target)))
     if (to < this.cursorValue) {

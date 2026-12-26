@@ -24,7 +24,6 @@ export function gridDimensions(size: GridSize): { cols: number; rows: number } {
   return { cols, rows }
 }
 
-/** Maze carved by backtracking, with a few extra openings so that there is more than one route. */
 function carveMaze(cells: Uint8Array, cols: number, rows: number, rng: () => number): void {
   cells.fill(WALL)
   const first = cols + 1

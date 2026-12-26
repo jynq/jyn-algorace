@@ -5,8 +5,8 @@ export const mergePseudocode = [
   '  if hi - lo < 1: return',
   '  mid = (lo + hi) / 2',
   '  mergeSort(lo, mid); mergeSort(mid+1, hi)',
-  '  porównuj czoła obu połówek',
-  '  zapisz mniejszy element do a[k]',
+  '  compare the heads of both halves',
+  '  write the smaller one to a[k]',
 ]
 
 export function* mergeSort(a: number[]): Generator<SortEvent, void, void> {

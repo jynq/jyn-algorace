@@ -18,8 +18,7 @@ export function App() {
   const { mode } = store
   const speed = store.speeds[mode]
 
-  // Browsers limit replaceState (Safari: 100 times per 10 s), and the size slider
-  // changes state on every move. The address is updated only once the values settle.
+  // Safari allows only 100 replaceState calls per 10 s, and a slider changes the query on every move.
   const query = serializeConfig(store)
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -33,11 +32,16 @@ export function App() {
   return (
     <div className="app">
       <header className="header">
-        <div>
-          <h1>
-            Algo<span>race</span>
-          </h1>
-          <p>Sortowanie i szukanie drogi krok po kroku. Spacja: start/pauza, strzałki: krok.</p>
+        <div className="brand">
+          <a className="logo" href="https://jyn.com.pl" aria-label="JYN, strona autora">
+            {'<JYN/>'}
+          </a>
+          <div>
+            <h1>
+              Algo<span>race</span>
+            </h1>
+            <p>Sortowanie i szukanie drogi krok po kroku. Spacja: start/pauza, strzałki: krok.</p>
+          </div>
         </div>
         <div className="modes" role="group" aria-label="Tryb">
           {MODES.map((m) => (
