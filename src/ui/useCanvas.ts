@@ -12,12 +12,16 @@ export function useCanvas(
     if (!canvas || !ctx) return
     const { width, height } = sizeRef.current
     const dpr = window.devicePixelRatio || 1
+    // Checked on every draw: moving the window to another screen changes the ratio without a resize event.
+    const pixelWidth = Math.round(width * dpr)
+    const pixelHeight = Math.round(height * dpr)
+    if (canvas.width !== pixelWidth) canvas.width = pixelWidth
+    if (canvas.height !== pixelHeight) canvas.height = pixelHeight
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
     const css = getComputedStyle(canvas)
     draw(ctx, width, height, (name) => css.getPropertyValue(name).trim())
   }
 
-  // ResizeObserver outlives a single render, so it always calls the latest version of redraw.
   const redrawRef = useRef(redraw)
   useEffect(() => {
     redrawRef.current = redraw
@@ -28,9 +32,6 @@ export function useCanvas(
     if (!canvas) return
     const observer = new ResizeObserver(([entry]) => {
       const { width, height } = entry.contentRect
-      const dpr = window.devicePixelRatio || 1
-      canvas.width = Math.round(width * dpr)
-      canvas.height = Math.round(height * dpr)
       sizeRef.current = { width, height }
       redrawRef.current()
     })

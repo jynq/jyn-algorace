@@ -6,7 +6,6 @@ import { useCanvas } from './useCanvas'
 
 interface Props {
   trace: GridTrace
-  /** Changes on every step to force a redraw. */
   version: number
   tool: Cell
   onEdit: (edit: (board: Board) => Board) => void
@@ -14,7 +13,7 @@ interface Props {
 
 export function GridCanvas({ trace, version, tool, onEdit }: Props) {
   const { board } = trace
-  const strokeRef = useRef<{ what: 'start' | 'goal' | Cell; last: number } | null>(null)
+  const strokeRef = useRef<{ what: 'start' | 'goal' | Cell; last: number; origin: Board } | null>(null)
   const canvasRef = useCanvas((ctx, width, height, color) =>
     drawGrid(ctx, trace, width, height, {
       background: color('--canvas-bg'),
@@ -40,28 +39,31 @@ export function GridCanvas({ trace, version, tool, onEdit }: Props) {
   }
 
   const onPointerDown = (e: PointerEvent<HTMLCanvasElement>) => {
-    if (e.button !== 0) return
+    if (e.button !== 0 || !e.isPrimary) return
     e.currentTarget.setPointerCapture(e.pointerId)
     const cell = cellAt(e)
     if (cell === board.start || cell === board.goal) {
-      strokeRef.current = { what: cell === board.start ? 'start' : 'goal', last: cell }
+      strokeRef.current = { what: cell === board.start ? 'start' : 'goal', last: cell, origin: board }
       return
     }
     // Starting on a cell of the same kind erases it, so the same gesture undoes a mistake.
     const what = board.cells[cell] === tool ? EMPTY : tool
-    strokeRef.current = { what, last: cell }
+    strokeRef.current = { what, last: cell, origin: board }
     onEdit((b) => paintCell(b, cell, what))
   }
 
   const onPointerMove = (e: PointerEvent<HTMLCanvasElement>) => {
     const stroke = strokeRef.current
-    if (!stroke) return
+    if (!stroke || !e.isPrimary) return
     const cell = cellAt(e)
-    const { what, last } = stroke
+    const { what, last, origin } = stroke
     if (cell === last) return
     stroke.last = cell
-    if (what === 'start' || what === 'goal') onEdit((b) => moveEndpoint(b, what, cell))
-    else onEdit((b) => lineCells(b, last, cell).reduce((acc, c) => paintCell(acc, c, what), b))
+    if (what === 'start' || what === 'goal') {
+      if (cell === (what === 'start' ? origin.goal : origin.start)) return
+      // Moving from the original map keeps the walls and mud that the endpoint only passes over.
+      onEdit(() => moveEndpoint(origin, what, cell))
+    } else onEdit((b) => lineCells(b, last, cell).reduce((acc, c) => paintCell(acc, c, what), b))
   }
 
   const endStroke = () => {

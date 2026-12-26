@@ -6,7 +6,7 @@ export const bubblePseudocode = [
   '  for j = 0 .. n-i-2',
   '    if a[j] > a[j+1]',
   '      swap(a[j], a[j+1]); swapped = true',
-  '  a[n-i-1] jest na swoim miejscu',
+  '  a[n-i-1] is in its final place',
   '  if not swapped: break',
 ]
 
