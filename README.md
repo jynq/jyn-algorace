@@ -2,6 +2,8 @@
 
 Wizualizator algorytmów sortowania i szukania drogi: animacje na Canvas, oś czasu z przewijaniem w obie strony, pseudokod podświetlany na żywo i link, który odtwarza dokładnie ten sam przebieg.
 
+**Demo:** https://jynq.github.io/jyn-algorace/
+
 ## Uruchomienie
 
 ```bash
