@@ -52,3 +52,5 @@ Testy w `src/core/__tests__/sorting.test.ts` obejmą go automatycznie.
 ## Deploy
 
 `.github/workflows/ci.yml` uruchamia lint, testy i build, a po pushu na `main` publikuje stronę na GitHub Pages (w ustawieniach repo: Pages → Source: GitHub Actions).
+
+Build używa ścieżek względnych (`base: './'`), więc działa zarówno pod `github.io/jyn-algorace/`, jak i pod własną domeną.

@@ -4,9 +4,9 @@ export const heapPseudocode = [
   'for i = n/2-1 .. 0: siftDown(i)  // max heap',
   'for end = n-1 .. 1',
   '  swap(a[0], a[end])  // max to the end',
-  '  siftDown(0) w zakresie 0 .. end-1',
-  'siftDown(i): porównaj z dziećmi',
-  '  zamień z większym dzieckiem, idź niżej',
+  '  siftDown(0) within 0 .. end-1',
+  'siftDown(i): compare with children',
+  '  swap with the larger child, go down',
 ]
 
 export function* heapSort(a: number[]): Generator<SortEvent, void, void> {

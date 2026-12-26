@@ -2,6 +2,7 @@ import { GRID_SIZES, MAP_KINDS, type GridSize, type MapKind } from '../core/grid
 import { PATH_ALGORITHMS } from '../core/grid/registry'
 import { INPUT_PATTERNS, type InputPattern } from '../core/inputs'
 import { SORT_ALGORITHMS } from '../core/registry'
+import { MAX_SEED } from '../core/rng'
 import { MAX_RACERS, MAX_SIZE, MIN_RACERS, MIN_SIZE } from '../share/url'
 import { useAppStore } from './store'
 
@@ -68,8 +69,9 @@ function SeedInput({ value, title, onChange }: { value: number; title: string; o
         <input
           type="number"
           min={0}
+          max={MAX_SEED}
           value={value}
-          onChange={(e) => onChange(Math.max(0, Math.floor(Number(e.target.value) || 0)))}
+          onChange={(e) => onChange(Math.min(MAX_SEED, Math.max(0, Math.floor(Number(e.target.value) || 0))))}
         />
         <button type="button" onClick={() => onChange(Math.floor(Math.random() * 100000))} title={title}>
           Losuj

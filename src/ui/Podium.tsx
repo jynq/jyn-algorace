@@ -9,11 +9,9 @@ interface Props {
   bestLabel: string
 }
 
-/** Race result. HTML keeps the order of places; on screen the winner stands in the middle (order set in CSS). */
 export function Podium({ standings, names, stepsLabel, bestLabel }: Props) {
   const best = standings[0].steps
 
-  // The podium appears below the lanes, often off screen, so we scroll to it at the finish.
   const ref = useRef<HTMLElement>(null)
   useEffect(() => {
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches

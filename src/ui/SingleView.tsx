@@ -23,8 +23,7 @@ export function SingleView() {
   const state = trace.current
   const activeLine = state.last && state.last.t !== 'sorted' ? state.last.line : -1
 
-  // Measuring takes a dozen or so ms, so we do it only once the user stops
-  // moving the sliders. Until then the result for the previous settings is shown as outdated.
+  // Measuring blocks the main thread for about 20 ms, so it waits until the sliders stop moving.
   const [measured, setMeasured] = useState<{ trace: SortTrace; ms: number } | null>(null)
   useEffect(() => {
     const timer = setTimeout(() => {

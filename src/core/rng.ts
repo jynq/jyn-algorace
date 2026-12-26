@@ -1,3 +1,5 @@
+export const MAX_SEED = 0xffffffff
+
 /** mulberry32 */
 export function createRng(seed: number): () => number {
   let a = seed >>> 0
