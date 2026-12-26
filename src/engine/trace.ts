@@ -3,10 +3,6 @@ import { applySortEvent, cloneSortState, initialSortState, type SortState } from
 
 const SNAPSHOT_EVERY = 500
 
-/**
- * Pełny zapis przebiegu algorytmu. Pozwala odtworzyć stan po dowolnej liczbie kroków,
- * także wstecz: wraca do najbliższego snapshotu i dogrywa brakujące zdarzenia.
- */
 export class SortTrace {
   readonly input: readonly number[]
   readonly events: SortEvent[] = []
@@ -39,7 +35,6 @@ export class SortTrace {
     return this.state
   }
 
-  /** Ustawia stan po `target` zdarzeniach (0 = dane wejściowe, length = koniec). */
   seek(target: number): void {
     const to = Math.max(0, Math.min(this.length, Math.floor(target)))
     if (to < this.cursorValue || to - this.cursorValue > SNAPSHOT_EVERY) {

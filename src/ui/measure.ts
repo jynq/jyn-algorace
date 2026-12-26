@@ -1,10 +1,6 @@
 import type { SortAlgorithm } from '../core/events'
 
-/**
- * Mierzy rzeczywisty czas działania algorytmu na danych, bez animacji.
- * Powtarza przebieg, aż uzbiera ok. 20 ms, i zwraca średnią na jeden przebieg.
- * Wynik zawiera narzut generatora (yield), ale jest porównywalny między algorytmami.
- */
+/** Includes generator overhead (yield), so the result is only comparable between algorithms. */
 export function measureSortMs(algorithm: SortAlgorithm, input: readonly number[]): number {
   const budgetMs = 20
   const maxRuns = 200

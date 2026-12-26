@@ -1,6 +1,6 @@
 # Algorace
 
-Wizualizator algorytmów sortowania: animacje na Canvas, oś czasu z przewijaniem w obie strony, pseudokod podświetlany na żywo i link, który odtwarza dokładnie ten sam przebieg.
+Wizualizator algorytmów sortowania i szukania drogi: animacje na Canvas, oś czasu z przewijaniem w obie strony, pseudokod podświetlany na żywo i link, który odtwarza dokładnie ten sam przebieg.
 
 **Demo:** https://jynq.github.io/jyn-algorace/
 
@@ -17,19 +17,23 @@ npm run build
 ## Co już działa (etap 1–2)
 
 - 6 algorytmów: Bubble, Insertion, Selection, Merge, Quick (Lomuto), Heap
+- wyścig: 2–4 algorytmy obok siebie na tych samych danych, ze wspólnym sterowaniem i podium
+- szukanie drogi: A*, Dijkstra i BFS na tej samej mapie, z rysowaniem ścian i błota, przeciąganiem startu i celu oraz generatorem labiryntów
 - 6 wzorców danych: losowe, posortowane, odwrócone, prawie posortowane, mało unikalnych, organy
 - prędkość od 1 do 1000 kroków na sekundę (skala logarytmiczna)
 - krok w przód i wstecz, suwak osi czasu, skróty: spacja, strzałki
 - liczniki porównań, zamian i zapisów, czas animacji i rzeczywisty czas obliczeń algorytmu
-- stan w adresie URL (`?algo=quick&data=random&n=80&seed=42`) i przycisk kopiowania linku
+- stan w adresie URL (`?algo=quick&data=random&n=80&seed=42`) i przycisk kopiowania linku, dla wyścigu `?race=quick,merge,heap&data=random&n=80&seed=42`
+- link do siatki `?path=astar,dijkstra,bfs&map=maze&size=m&seed=42`; ręcznie zmieniona mapa trafia do linku w całości
 
 ## Architektura
 
 ```
 src/
 ├─ core/     czysty TypeScript, zero DOM: algorytmy jako generatory zdarzeń, dane z ziarnem
-├─ engine/   SortTrace (zapis zdarzeń + snapshoty co 500 kroków) i Player (zegar)
-├─ view/     renderer słupków na Canvas, dostaje tylko stan
+│  └─ grid/  mapa, generatory map i algorytmy szukania drogi
+├─ engine/   SortTrace (zapis zdarzeń + snapshoty co 500 kroków), GridTrace, Race (kilka przebiegów na wspólnej osi) i Player (zegar)
+├─ view/     renderery słupków i siatki na Canvas, dostają tylko stan
 ├─ ui/       React + Zustand: panel sterowania i pętla requestAnimationFrame
 └─ share/    kodowanie konfiguracji w URL
 ```

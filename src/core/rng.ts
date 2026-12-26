@@ -1,4 +1,4 @@
-/** Deterministyczny generator liczb losowych (mulberry32). To samo ziarno = te same dane. */
+/** mulberry32 */
 export function createRng(seed: number): () => number {
   let a = seed >>> 0
   return () => {

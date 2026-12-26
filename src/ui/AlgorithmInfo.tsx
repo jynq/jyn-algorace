@@ -5,7 +5,6 @@ interface Props {
   activeLine: number
 }
 
-/** Panel z wyjaśnieniem algorytmu: analogia, kroki, pseudokod i kiedy go używać. */
 export function AlgorithmInfo({ info, activeLine }: Props) {
   const { explanation: ex } = info
   return (
