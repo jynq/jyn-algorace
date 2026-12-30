@@ -44,7 +44,6 @@ interface Entry {
   cell: number
   total: number
   estimate: number
-  /** Insertion order, the last tie-breaker: it makes every run identical. */
   order: number
 }
 
@@ -101,7 +100,7 @@ function* cheapestFirst(board: Board, estimate: (cell: number) => number): Gener
   push(board.start)
   for (let entry = heap.pop(); entry; entry = heap.pop()) {
     const { cell } = entry
-    // The same cell may have entered the heap several times; only the cheapest entry counts.
+    // A cell may be in the heap several times; only the cheapest entry counts.
     if (visited[cell]) continue
     visited[cell] = 1
     const discovered: number[] = []
@@ -123,7 +122,6 @@ function* cheapestFirst(board: Board, estimate: (cell: number) => number): Gener
 
 export const dijkstra: PathAlgorithm = (board) => cheapestFirst(board, () => 0)
 
-/** The estimate is the vertical plus horizontal distance: it never overestimates, so the route is the cheapest. */
 export const astar: PathAlgorithm = (board) => {
   const gx = board.goal % board.cols
   const gy = Math.floor(board.goal / board.cols)

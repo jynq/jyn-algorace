@@ -1,6 +1,5 @@
 import type { SortAlgorithm } from '../core/events'
 
-/** Includes generator overhead (yield), so the result is only comparable between algorithms. */
 export function measureSortMs(algorithm: SortAlgorithm, input: readonly number[]): number {
   const budgetMs = 20
   const maxRuns = 200

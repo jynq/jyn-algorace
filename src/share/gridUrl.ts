@@ -8,7 +8,6 @@ export interface GridConfig {
   size: GridSize
   seed: number
   board: Board
-  /** Whether the map was edited by hand. If so, the link must contain all cells, not just the seed. */
   edited: boolean
 }
 
@@ -49,7 +48,6 @@ function parseDrawnBoard(params: URLSearchParams, size: GridSize): Board | null 
   const cells = decodeCells(params.get('cells') ?? '', cols * rows)
   const start = Number(params.get('from') ?? NaN)
   const goal = Number(params.get('to') ?? NaN)
-  // A cell outside the map gives undefined, so this condition also rejects bad indices.
   if (!cells || start === goal || cells[start] !== EMPTY || cells[goal] !== EMPTY) return null
   return { cols, rows, cells, start, goal }
 }

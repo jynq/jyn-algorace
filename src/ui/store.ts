@@ -6,7 +6,6 @@ import type { GridConfig } from '../share/gridUrl'
 import { parseConfig, toggleRacer, type Mode, type ShareableConfig } from '../share/url'
 
 interface AppStore extends ShareableConfig {
-  /** Per mode: a race lasts as long as its slowest algorithm, so it starts faster. */
   speeds: Record<Mode, number>
   setMode: (mode: Mode) => void
   setAlgorithm: (algorithm: string) => void

@@ -8,7 +8,6 @@ export interface BarsTheme {
   sorted: string
 }
 
-/** `width` and `height` are in CSS pixels; the context is already scaled by devicePixelRatio. */
 export function drawBars(
   ctx: CanvasRenderingContext2D,
   state: Readonly<SortState>,

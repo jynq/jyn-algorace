@@ -11,7 +11,7 @@ export const quickPseudocode = [
 ]
 
 export function* quickSort(a: number[]): Generator<SortEvent, void, void> {
-  // Explicit stack: on sorted data nested yield* goes n levels deep and every event passes through all of them.
+  // Explicit stack: nested yield* gets too deep on sorted data.
   const ranges: [number, number][] = [[0, a.length - 1]]
   for (let range = ranges.pop(); range; range = ranges.pop()) {
     const [lo, hi] = range

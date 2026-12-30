@@ -18,7 +18,7 @@ export function App() {
   const { mode } = store
   const speed = store.speeds[mode]
 
-  // Safari allows only 100 replaceState calls per 10 s, and a slider changes the query on every move.
+  // Safari allows only 100 replaceState calls per 10 s.
   const query = serializeConfig(store)
   useEffect(() => {
     const timer = setTimeout(() => {

@@ -3,7 +3,7 @@ export const WALL = 1
 export const MUD = 2
 export type Cell = typeof EMPTY | typeof WALL | typeof MUD
 
-/** A map with cells numbered row by row: cell (x, y) has index y * cols + x. */
+/** Cells are numbered row by row: index = y * cols + x. */
 export interface Board {
   readonly cols: number
   readonly rows: number
@@ -44,7 +44,6 @@ export function moveEndpoint(board: Board, which: 'start' | 'goal', to: number):
   return { ...board, cells, [which]: to }
 }
 
-/** Cells on the segment between two cells (Bresenham): a fast mouse move skips cells. */
 export function lineCells(board: Board, from: number, to: number): number[] {
   const { cols } = board
   let x = from % cols

@@ -34,7 +34,6 @@ const isAlgorithm = (id: string | null) => SORT_ALGORITHMS.some((a) => a.id === 
 
 export function parseConfig(search: string): ShareableConfig {
   const params = new URLSearchParams(search)
-  // In a grid link `size` and `seed` describe the map, so sorting gets the default values.
   const grid = parseGrid(params)
   if (grid) return { ...DEFAULT_CONFIG, mode: 'grid', grid }
 
@@ -57,7 +56,7 @@ export function parseConfig(search: string): ShareableConfig {
 
 export function serializeConfig(config: ShareableConfig): string {
   if (config.mode === 'grid') return serializeGrid(config.grid)
-  // Algorithm ids are URL-safe, and URLSearchParams would turn the commas into %2C.
+  // Algorithm ids are URL-safe; URLSearchParams would encode the commas.
   const who = config.mode === 'race' ? `race=${config.racers.join(',')}` : `algo=${config.algorithm}`
   return `?${who}&data=${config.pattern}&n=${config.size}&seed=${config.seed}`
 }

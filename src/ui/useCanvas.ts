@@ -12,7 +12,7 @@ export function useCanvas(
     if (!canvas || !ctx) return
     const { width, height } = sizeRef.current
     const dpr = window.devicePixelRatio || 1
-    // Checked on every draw: moving the window to another screen changes the ratio without a resize event.
+    // Moving the window to another screen changes the ratio without a resize event.
     const pixelWidth = Math.round(width * dpr)
     const pixelHeight = Math.round(height * dpr)
     if (canvas.width !== pixelWidth) canvas.width = pixelWidth

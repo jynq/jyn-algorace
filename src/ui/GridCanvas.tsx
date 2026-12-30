@@ -46,7 +46,6 @@ export function GridCanvas({ trace, version, tool, onEdit }: Props) {
       strokeRef.current = { what: cell === board.start ? 'start' : 'goal', last: cell, origin: board }
       return
     }
-    // Starting on a cell of the same kind erases it, so the same gesture undoes a mistake.
     const what = board.cells[cell] === tool ? EMPTY : tool
     strokeRef.current = { what, last: cell, origin: board }
     onEdit((b) => paintCell(b, cell, what))
@@ -61,7 +60,6 @@ export function GridCanvas({ trace, version, tool, onEdit }: Props) {
     stroke.last = cell
     if (what === 'start' || what === 'goal') {
       if (cell === (what === 'start' ? origin.goal : origin.start)) return
-      // Moving from the original map keeps the walls and mud that the endpoint only passes over.
       onEdit(() => moveEndpoint(origin, what, cell))
     } else onEdit((b) => lineCells(b, last, cell).reduce((acc, c) => paintCell(acc, c, what), b))
   }

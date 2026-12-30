@@ -7,7 +7,6 @@ export interface Timeline {
 export interface Standing {
   lane: number
   steps: number
-  /** Place, starting from 1. Ties share a place and the next one is skipped (1, 1, 3). */
   place: number
 }
 
