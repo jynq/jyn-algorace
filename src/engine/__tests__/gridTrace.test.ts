@@ -8,7 +8,7 @@ describe('GridTrace', () => {
   const board = generateBoard('maze', 's', 5)
   const trace = new GridTrace(board, getPathAlgorithm('astar').run)
 
-  it('jeden krok to jedno odwiedzone pole, zaczynając od startu', () => {
+  it('one step is one visited cell, beginning with the start', () => {
     trace.seek(0)
     expect(trace.marks[board.start]).toBe(FRONTIER)
     trace.seek(1)
@@ -17,7 +17,7 @@ describe('GridTrace', () => {
     expect(trace.marks.filter((m) => m === VISITED)).toHaveLength(20)
   })
 
-  it('przewijanie wstecz daje ten sam stan co odtwarzanie od początku', () => {
+  it('seeking back gives the same state as replaying from the start', () => {
     trace.seek(trace.length)
     trace.seek(17)
     const fresh = new GridTrace(board, getPathAlgorithm('astar').run)
@@ -28,7 +28,7 @@ describe('GridTrace', () => {
     expect(trace.marks.filter((m) => m !== UNSEEN)).toHaveLength(1)
   })
 
-  it('w wyścigu wygrywa ten, kto odwiedził najmniej pól', () => {
+  it('the one that visited the fewest cells wins the race', () => {
     const empty = generateBoard('empty', 's', 0)
     const race = new Race(['bfs', 'astar'].map((id) => new GridTrace(empty, getPathAlgorithm(id).run)))
     expect(race.standings[0].lane).toBe(1)

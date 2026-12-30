@@ -2,13 +2,13 @@ import { createRng, shuffle } from './rng'
 
 export type InputPattern = 'random' | 'sorted' | 'reversed' | 'nearlySorted' | 'fewUnique' | 'organ'
 
-export const INPUT_PATTERNS: { id: InputPattern; label: string }[] = [
-  { id: 'random', label: 'Losowe' },
-  { id: 'sorted', label: 'Posortowane' },
-  { id: 'reversed', label: 'Odwrócone' },
-  { id: 'nearlySorted', label: 'Prawie posortowane' },
-  { id: 'fewUnique', label: 'Mało unikalnych' },
-  { id: 'organ', label: 'Organy' },
+export const INPUT_PATTERNS: { id: InputPattern }[] = [
+  { id: 'random' },
+  { id: 'sorted' },
+  { id: 'reversed' },
+  { id: 'nearlySorted' },
+  { id: 'fewUnique' },
+  { id: 'organ' },
 ]
 
 export function generateInput(pattern: InputPattern, n: number, seed: number): number[] {

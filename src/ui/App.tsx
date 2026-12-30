@@ -1,20 +1,22 @@
 import { useEffect } from 'react'
+import { version } from '../../package.json'
+import { useLanguage } from '../hooks/useLanguage'
 import { serializeConfig, type Mode } from '../share/url'
 import { GridControls, SortControls } from './Controls'
-import { formatInt } from './format'
+import { useFormat } from './format'
 import { GridView } from './GridView'
+import { Preferences } from './Preferences'
 import { RaceView } from './RaceView'
 import { SingleView } from './SingleView'
 import { speedToStepsPerSecond, useAppStore } from './store'
 
-const MODES: { id: Mode; label: string }[] = [
-  { id: 'single', label: 'Jeden algorytm' },
-  { id: 'race', label: 'Wyścig' },
-  { id: 'grid', label: 'Szukanie drogi' },
-]
+const YEAR = new Date().getFullYear()
+const MODES: Mode[] = ['single', 'race', 'grid']
 
 export function App() {
   const store = useAppStore()
+  const { text } = useLanguage()
+  const { formatInt } = useFormat()
   const { mode } = store
   const speed = store.speeds[mode]
 
@@ -33,29 +35,30 @@ export function App() {
     <div className="app">
       <header className="header">
         <div className="brand">
-          <a className="logo" href="https://jyn.com.pl" aria-label="JYN, strona autora">
+          <a className="logo" href="https://jyn.com.pl/" aria-label={text.author}>
             {'<JYN/>'}
           </a>
           <div>
             <h1>
               Algo<span>race</span>
             </h1>
-            <p>Sortowanie i szukanie drogi krok po kroku. Spacja: start/pauza, strzałki: krok.</p>
+            <p>{text.intro}</p>
           </div>
         </div>
-        <div className="modes" role="group" aria-label="Tryb">
-          {MODES.map((m) => (
-            <button key={m.id} type="button" aria-pressed={mode === m.id} onClick={() => store.setMode(m.id)}>
-              {m.label}
+        <Preferences />
+        <div className="modes" role="group" aria-label={text.mode}>
+          {MODES.map((id) => (
+            <button key={id} type="button" aria-pressed={mode === id} onClick={() => store.setMode(id)}>
+              {text.modes[id]}
             </button>
           ))}
         </div>
       </header>
 
-      <section className="controls" aria-label="Ustawienia">
+      <section className="controls" aria-label={text.settings}>
         {mode === 'grid' ? <GridControls /> : <SortControls />}
         <label>
-          Prędkość: {formatInt(speedToStepsPerSecond(speed))} {mode === 'grid' ? 'pól/s' : 'kroków/s'}
+          {text.speed}: {formatInt(speedToStepsPerSecond(speed))} {mode === 'grid' ? text.cellsPerSecond : text.stepsPerSecond}
           <input
             type="range"
             min={0}
@@ -71,7 +74,10 @@ export function App() {
       {mode === 'grid' && <GridView />}
 
       <footer className="footer">
-        <a href="https://github.com/jynq/jyn-algorace">Kod źródłowy na GitHubie ↗</a>
+        <span>
+          © {YEAR} Łukasz Filip Jyn. {text.rights} v{version}
+        </span>
+        <a href="https://github.com/jynq/jyn-algorace">{text.sourceCode} ↗</a>
       </footer>
     </div>
   )

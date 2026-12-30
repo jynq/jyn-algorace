@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import type { Standing } from '../engine/race'
-import { formatInt } from './format'
+import { useLanguage } from '../hooks/useLanguage'
+import { useFormat } from './format'
 
 interface Props {
   standings: readonly Standing[]
@@ -10,6 +11,8 @@ interface Props {
 }
 
 export function Podium({ standings, names, stepsLabel, bestLabel }: Props) {
+  const { text } = useLanguage()
+  const { decimal, formatInt } = useFormat()
   const best = standings[0].steps
 
   const ref = useRef<HTMLElement>(null)
@@ -30,7 +33,7 @@ export function Podium({ standings, names, stepsLabel, bestLabel }: Props) {
             <span className="podium-ratio">
               {steps === best
                 ? bestLabel
-                : `${(steps / best).toLocaleString('pl-PL', { maximumFractionDigits: steps < best * 1.1 ? 2 : 1 })}× tyle co zwycięzca`}
+                : text.podium.ratio(decimal(steps / best, steps < best * 1.1 ? 2 : 1))}
             </span>
             <div className="podium-block">{place}</div>
           </li>

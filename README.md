@@ -12,6 +12,7 @@ Visualizer of sorting and pathfinding algorithms with Canvas animations, a two-w
 - A*, Dijkstra and BFS on an editable map with walls, mud and a maze generator
 - Data patterns, speed control, stepping back and forth, operation counters
 - The whole configuration is kept in the URL
+- Polish and English interface, light and dark theme
 
 ## Installation
 
@@ -41,5 +42,6 @@ npm run build
 | `src/view` | Canvas renderers |
 | `src/ui` | React and Zustand |
 | `src/share` | Configuration in the URL |
+| `src/i18n` | Polish and English texts |
 
 To add an algorithm, create a generator in `src/core/sorting` and register it in `src/core/registry.ts`. Pushes to `main` are published to GitHub Pages.

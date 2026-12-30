@@ -7,7 +7,7 @@ import { applySortEvent, initialSortState } from '../../engine/sortState'
 const byNumber = (a: number, b: number) => a - b
 
 describe.each(SORT_ALGORITHMS)('$name', ({ run, pseudocode }) => {
-  it('sortuje dowolną tablicę, a odtworzenie zdarzeń daje ten sam wynik', () => {
+  it('sorts any array, and replaying the events gives the same result', () => {
     fc.assert(
       fc.property(fc.array(fc.integer({ min: 1, max: 50 }), { maxLength: 60 }), (input) => {
         const working = input.slice()
@@ -24,7 +24,7 @@ describe.each(SORT_ALGORITHMS)('$name', ({ run, pseudocode }) => {
     )
   })
 
-  it.each(INPUT_PATTERNS)('radzi sobie ze wzorcem $label', ({ id }) => {
+  it.each(INPUT_PATTERNS)('handles the $id pattern', ({ id }) => {
     const input = generateInput(id, 100, 7)
     const working = input.slice()
     for (const _ of run(working)) void _
@@ -33,12 +33,12 @@ describe.each(SORT_ALGORITHMS)('$name', ({ run, pseudocode }) => {
 })
 
 describe('generateInput', () => {
-  it('jest deterministyczne dla tego samego ziarna', () => {
+  it('is deterministic for the same seed', () => {
     expect(generateInput('random', 50, 42)).toEqual(generateInput('random', 50, 42))
     expect(generateInput('random', 50, 42)).not.toEqual(generateInput('random', 50, 43))
   })
 
-  it.each(INPUT_PATTERNS)('$label zwraca n wartości z zakresu 1..n', ({ id }) => {
+  it.each(INPUT_PATTERNS)('$id returns n values between 1 and n', ({ id }) => {
     for (const n of [2, 3, 10, 101]) {
       const values = generateInput(id, n, 1)
       expect(values).toHaveLength(n)

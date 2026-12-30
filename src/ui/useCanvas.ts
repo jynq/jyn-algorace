@@ -1,8 +1,11 @@
 import { useEffect, useRef } from 'react'
+import { useTheme } from '../hooks/useTheme'
 
 export function useCanvas(
   draw: (ctx: CanvasRenderingContext2D, width: number, height: number, color: (name: string) => string) => void,
 ) {
+  // Canvas colors come from CSS variables, so a theme change has to redraw it.
+  useTheme()
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const sizeRef = useRef({ width: 0, height: 0 })
 

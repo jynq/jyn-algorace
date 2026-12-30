@@ -4,7 +4,8 @@ import { getSortAlgorithm } from '../core/registry'
 import { SortTrace } from '../engine/trace'
 import { AlgorithmInfo } from './AlgorithmInfo'
 import { BarsCanvas } from './BarsCanvas'
-import { formatClock, formatCompute, formatInt } from './format'
+import { useLanguage } from '../hooks/useLanguage'
+import { useFormat } from './format'
 import { Legend } from './Legend'
 import { measureSortMs } from './measure'
 import { ShareButton } from './ShareButton'
@@ -13,6 +14,8 @@ import { Transport } from './Transport'
 import { usePlayback } from './usePlayback'
 
 export function SingleView() {
+  const { text } = useLanguage()
+  const { formatClock, formatCompute, formatInt } = useFormat()
   const { algorithm, pattern, size, seed } = useAppStore()
   const info = getSortAlgorithm(algorithm)
   const trace = useMemo(
@@ -39,23 +42,23 @@ export function SingleView() {
         <Legend />
         <dl className="counters">
           <div>
-            <dt>Porównania</dt>
+            <dt>{text.counters.comparisons}</dt>
             <dd>{formatInt(state.counters.comparisons)}</dd>
           </div>
           <div>
-            <dt>Zamiany</dt>
+            <dt>{text.counters.swaps}</dt>
             <dd>{formatInt(state.counters.swaps)}</dd>
           </div>
           <div>
-            <dt>Zapisy</dt>
+            <dt>{text.counters.writes}</dt>
             <dd>{formatInt(state.counters.writes)}</dd>
           </div>
-          <div title="Czas od startu animacji przy wybranej prędkości">
-            <dt>Czas animacji</dt>
+          <div title={text.animationTimeHint}>
+            <dt>{text.counters.animationTime}</dt>
             <dd>{formatClock(playback.animationMs)}</dd>
           </div>
-          <div title="Rzeczywisty czas działania algorytmu na tych danych, bez animacji (średnia z wielu przebiegów)">
-            <dt>Czas obliczeń</dt>
+          <div title={text.computeTimeHint}>
+            <dt>{text.counters.computeTime}</dt>
             <dd>{formatCompute(computeMs)}</dd>
           </div>
         </dl>
@@ -64,7 +67,7 @@ export function SingleView() {
 
       <aside className="panel">
         <AlgorithmInfo info={info} activeLine={activeLine} />
-        <ShareButton label="Kopiuj link do tego przebiegu" />
+        <ShareButton label={text.share.run} />
       </aside>
     </main>
   )

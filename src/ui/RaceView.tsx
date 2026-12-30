@@ -4,7 +4,8 @@ import { getSortAlgorithm } from '../core/registry'
 import { Race } from '../engine/race'
 import { SortTrace } from '../engine/trace'
 import { BarsCanvas } from './BarsCanvas'
-import { formatClock, formatInt } from './format'
+import { useLanguage } from '../hooks/useLanguage'
+import { useFormat } from './format'
 import { Legend } from './Legend'
 import { Podium } from './Podium'
 import { ShareButton } from './ShareButton'
@@ -13,6 +14,8 @@ import { Transport } from './Transport'
 import { usePlayback } from './usePlayback'
 
 export function RaceView() {
+  const { text } = useLanguage()
+  const { formatClock, formatInt } = useFormat()
   const { racers, pattern, size, seed } = useAppStore()
   const infos = useMemo(() => racers.map(getSortAlgorithm), [racers])
   const race = useMemo(() => {
@@ -26,7 +29,7 @@ export function RaceView() {
       <Transport playback={playback} />
       <div className="race-status">
         <Legend />
-        <span className="race-clock" title="Czas od startu animacji przy wybranej prędkości">
+        <span className="race-clock" title={text.animationTimeHint}>
           {formatClock(playback.animationMs)}
         </span>
       </div>
@@ -41,19 +44,19 @@ export function RaceView() {
               <header>
                 <h2>{infos[i].name}</h2>
                 <span className="lane-complexity">{infos[i].complexity}</span>
-                {finished && <strong className="lane-place">{place}. miejsce</strong>}
+                {finished && <strong className="lane-place">{text.place(place)}</strong>}
               </header>
               <BarsCanvas state={trace.current} maxValue={size} version={trace.cursor} />
-              <progress value={trace.cursor} max={trace.length} aria-label={`Postęp: ${infos[i].name}`} />
+              <progress value={trace.cursor} max={trace.length} aria-label={text.progress(infos[i].name)} />
               <p className="lane-counters">
                 <span>
-                  Kroki <b>{formatInt(trace.cursor)}</b>
+                  {text.counters.steps} <b>{formatInt(trace.cursor)}</b>
                 </span>
                 <span>
-                  Porównania <b>{formatInt(comparisons)}</b>
+                  {text.counters.comparisons} <b>{formatInt(comparisons)}</b>
                 </span>
                 <span>
-                  Zapisy <b>{formatInt(writes)}</b>
+                  {text.counters.writes} <b>{formatInt(writes)}</b>
                 </span>
               </p>
             </section>
@@ -65,17 +68,14 @@ export function RaceView() {
         <Podium
           standings={race.standings}
           names={infos.map((info) => info.name)}
-          stepsLabel="kroki"
-          bestLabel="najmniej kroków"
+          stepsLabel={text.podium.steps}
+          bestLabel={text.podium.fewestSteps}
         />
       )}
 
       <div className="race-footer">
-        <p>
-          Każdy algorytm wykonuje tyle samo kroków na sekundę. Krok to jedno porównanie, zamiana, zapis albo
-          oznaczenie elementu jako gotowego, więc wygrywa ten, kto potrzebuje ich najmniej.
-        </p>
-        <ShareButton label="Kopiuj link do tego wyścigu" />
+        <p>{text.raceRules}</p>
+        <ShareButton label={text.share.race} />
       </div>
     </main>
   )

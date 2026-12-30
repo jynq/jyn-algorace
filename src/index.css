@@ -1,4 +1,33 @@
 :root {
+  color-scheme: light;
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --surface-2: #eef2f7;
+  --border: #d5dce6;
+  --text: #17202c;
+  --muted: #566173;
+  --accent: #6344f0;
+  --accent-2: #0e7490;
+  --canvas-bg: #f3f6fa;
+  --bar: #94a3b8;
+  --bar-compare: #b45309;
+  --bar-write: #e11d48;
+  --bar-sorted: #059669;
+  --grid-line: #dde3eb;
+  --wall: #475569;
+  --mud: #b98a5e;
+  --frontier: #06b6d4;
+  --visited-from: #6d5ae6;
+  --visited-to: #c4b5fd;
+  --route: #f59e0b;
+  --start: #059669;
+  --goal: #e11d48;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+:root[data-theme='dark'] {
   color-scheme: dark;
   --bg: #0d1117;
   --surface: #161b22;
@@ -22,9 +51,6 @@
   --route: #fde047;
   --start: #34d399;
   --goal: #f43f5e;
-  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  background: var(--bg);
-  color: var(--text);
 }
 
 * {
@@ -178,6 +204,7 @@ button[aria-pressed='true']:disabled {
 button.primary {
   background: var(--accent);
   border-color: var(--accent);
+  color: #ffffff;
   min-width: 48px;
 }
 
@@ -497,19 +524,19 @@ button.primary {
 }
 
 [data-place='1'] {
-  --place-color: #fbbf24;
+  --place-color: light-dark(#b45309, #fbbf24);
 }
 
 [data-place='2'] {
-  --place-color: #cbd5e1;
+  --place-color: light-dark(#64748b, #cbd5e1);
 }
 
 [data-place='3'] {
-  --place-color: #d98a4e;
+  --place-color: light-dark(#a8551f, #d98a4e);
 }
 
 [data-place='4'] {
-  --place-color: #94a3b8;
+  --place-color: light-dark(#6b7280, #94a3b8);
 }
 
 .lane header {
@@ -627,9 +654,25 @@ button.primary {
   --height: 46px;
 }
 
+.preferences,
+.preferences div {
+  display: flex;
+  gap: 8px;
+}
+
+.preferences button {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+}
+
 .footer {
   display: flex;
-  justify-content: flex-end;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
   padding-top: 16px;
   border-top: 1px solid var(--border);
   color: var(--muted);
@@ -686,4 +729,10 @@ button.primary {
   * {
     transition: none !important;
   }
+}
+
+:root[data-theme-switching]::view-transition-old(root),
+:root[data-theme-switching]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }

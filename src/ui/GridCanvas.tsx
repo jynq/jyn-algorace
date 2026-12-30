@@ -1,5 +1,6 @@
 import { useRef, type PointerEvent } from 'react'
 import { EMPTY, lineCells, moveEndpoint, paintCell, type Board, type Cell } from '../core/grid/board'
+import { useLanguage } from '../hooks/useLanguage'
 import type { GridTrace } from '../engine/gridTrace'
 import { drawGrid } from '../view/gridRenderer'
 import { useCanvas } from './useCanvas'
@@ -13,6 +14,7 @@ interface Props {
 
 export function GridCanvas({ trace, version, tool, onEdit }: Props) {
   const { board } = trace
+  const { text } = useLanguage()
   const strokeRef = useRef<{ what: 'start' | 'goal' | Cell; last: number; origin: Board } | null>(null)
   const canvasRef = useCanvas((ctx, width, height, color) =>
     drawGrid(ctx, trace, width, height, {
@@ -75,7 +77,7 @@ export function GridCanvas({ trace, version, tool, onEdit }: Props) {
       style={{ aspectRatio: `${board.cols} / ${board.rows}` }}
       data-version={version}
       role="img"
-      aria-label="Mapa z postępem szukania drogi"
+      aria-label={text.mapCanvas}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={endStroke}
