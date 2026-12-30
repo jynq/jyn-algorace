@@ -1,3 +1,4 @@
+import { useLanguage } from '../hooks/useLanguage'
 import type { SortAlgorithmInfo } from '../core/registry'
 
 interface Props {
@@ -6,14 +7,15 @@ interface Props {
 }
 
 export function AlgorithmInfo({ info, activeLine }: Props) {
-  const { explanation: ex } = info
+  const { text } = useLanguage()
+  const ex = text.sorting[info.id]
   return (
     <>
       <h2>{info.name}</h2>
       <p className="analogy">{ex.analogy}</p>
 
       <details open>
-        <summary>Jak to działa</summary>
+        <summary>{text.info.howItWorks}</summary>
         <ol className="steps">
           {ex.steps.map((step) => (
             <li key={step}>{step}</li>
@@ -22,7 +24,7 @@ export function AlgorithmInfo({ info, activeLine }: Props) {
       </details>
 
       <details open>
-        <summary>Pseudokod na żywo</summary>
+        <summary>{text.info.pseudocode}</summary>
         <ol className="pseudocode">
           {info.pseudocode.map((line, i) => (
             <li key={i} className={i === activeLine ? 'active' : undefined}>
@@ -33,60 +35,57 @@ export function AlgorithmInfo({ info, activeLine }: Props) {
       </details>
 
       <details open>
-        <summary>Na co patrzeć</summary>
+        <summary>{text.info.watchFor}</summary>
         <p>{ex.watchFor}</p>
       </details>
 
       <details>
-        <summary>Kiedy używać</summary>
+        <summary>{text.info.whenToUse}</summary>
         <dl className="pros-cons">
-          <dt>Dobry do</dt>
+          <dt>{text.info.goodFor}</dt>
           <dd>{ex.goodFor}</dd>
-          <dt>Słaby przy</dt>
+          <dt>{text.info.weakAt}</dt>
           <dd>{ex.weakAt}</dd>
         </dl>
       </details>
 
       <details>
-        <summary>Złożoność</summary>
+        <summary>{text.info.complexity}</summary>
         <table className="complexity-table">
           <tbody>
             <tr>
-              <th scope="row" title="Najkorzystniejsze dane, np. już posortowane">
-                Najlepszy przypadek
+              <th scope="row" title={text.info.bestHint}>
+                {text.info.best}
               </th>
-              <td>{ex.complexity.best}</td>
+              <td>{info.bounds.best}</td>
             </tr>
             <tr>
-              <th scope="row" title="Typowe, losowe dane">
-                Średni przypadek
+              <th scope="row" title={text.info.averageHint}>
+                {text.info.average}
               </th>
-              <td>{ex.complexity.average}</td>
+              <td>{info.bounds.average}</td>
             </tr>
             <tr>
-              <th scope="row" title="Najbardziej złośliwe dane">
-                Najgorszy przypadek
+              <th scope="row" title={text.info.worstHint}>
+                {text.info.worst}
               </th>
-              <td>{ex.complexity.worst}</td>
+              <td>{info.bounds.worst}</td>
             </tr>
             <tr>
-              <th scope="row" title="Ile dodatkowej pamięci potrzeba poza samą tablicą">
-                Dodatkowa pamięć
+              <th scope="row" title={text.info.memoryHint}>
+                {text.info.memory}
               </th>
-              <td>{ex.complexity.memory}</td>
+              <td>{info.bounds.memory}</td>
             </tr>
             <tr>
-              <th scope="row" title="Czy równe elementy zachowują swoją pierwotną kolejność">
-                Stabilny
+              <th scope="row" title={text.info.stableHint}>
+                {text.info.stable}
               </th>
-              <td>{ex.stable ? 'tak' : 'nie'}</td>
+              <td>{info.stable ? text.info.yes : text.info.no}</td>
             </tr>
           </tbody>
         </table>
-        <p className="hint">
-          O(n²) oznacza, że dwa razy więcej danych to około cztery razy więcej pracy. O(n log n) rośnie niewiele
-          szybciej niż liniowo.
-        </p>
+        <p className="hint">{text.info.explanation}</p>
       </details>
     </>
   )

@@ -1,0 +1,232 @@
+export interface SortExplanation {
+  analogy: string
+  steps: string[]
+  goodFor: string
+  weakAt: string
+  watchFor: string
+}
+
+export const pl = {
+  locale: 'pl-PL',
+  meta: {
+    title: 'Algorace: wizualizator algorytmów',
+    description: 'Algorytmy krok po kroku: wyścigi sortowań oraz A*, Dijkstra i BFS na mapie, którą rysujesz myszką.',
+  },
+  intro: 'Sortowanie i szukanie drogi krok po kroku. Spacja: start/pauza, strzałki: krok.',
+  author: 'JYN, strona autora',
+  language: 'Język',
+  toLight: 'Włącz jasny motyw',
+  toDark: 'Włącz ciemny motyw',
+  rights: 'Wszelkie prawa zastrzeżone.',
+  sourceCode: 'Kod źródłowy na GitHubie',
+  mode: 'Tryb',
+  modes: { single: 'Jeden algorytm', race: 'Wyścig', grid: 'Szukanie drogi' },
+  settings: 'Ustawienia',
+  speed: 'Prędkość',
+  stepsPerSecond: 'kroków/s',
+  cellsPerSecond: 'pól/s',
+  controls: {
+    picker: 'Wybór algorytmów',
+    racers: (count: number, max: number, min: number) => `Zawodnicy: ${count} z ${max} (co najmniej ${min})`,
+    algorithm: 'Algorytm',
+    algorithms: 'Algorytmy',
+    data: 'Dane',
+    size: 'Rozmiar',
+    map: 'Mapa',
+    seed: 'Ziarno',
+    shuffle: 'Losuj',
+    newData: 'Nowe dane',
+    newMap: 'Nowa mapa',
+  },
+  patterns: {
+    random: 'Losowe',
+    sorted: 'Posortowane',
+    reversed: 'Odwrócone',
+    nearlySorted: 'Prawie posortowane',
+    fewUnique: 'Mało unikalnych',
+    organ: 'Organy',
+  },
+  maps: { maze: 'Labirynt', mud: 'Bagna', scatter: 'Losowe ściany', empty: 'Pusta' },
+  gridSizes: { s: 'Mała', m: 'Średnia', l: 'Duża' },
+  tools: {
+    label: 'Rysowanie',
+    wall: 'Ściana',
+    mud: 'Błoto',
+    eraser: 'Gumka',
+    reset: 'Cofnij zmiany',
+    hint: 'Rysuj po mapie. Start i cel można przeciągać.',
+  },
+  bars: 'Wizualizacja tablicy jako słupki',
+  mapCanvas: 'Mapa z postępem szukania drogi',
+  animationTimeHint: 'Czas od startu animacji przy wybranej prędkości',
+  computeTimeHint: 'Rzeczywisty czas działania algorytmu na tych danych, bez animacji (średnia z wielu przebiegów)',
+  counters: {
+    comparisons: 'Porównania',
+    swaps: 'Zamiany',
+    writes: 'Zapisy',
+    steps: 'Kroki',
+    animationTime: 'Czas animacji',
+    computeTime: 'Czas obliczeń',
+    visited: 'Odwiedzone pola',
+    routeCost: 'Koszt drogi',
+    dearer: (cost: string) => `(o ${cost} drożej niż najtańsza)`,
+    unreachable: 'Do celu nie da się dojść',
+  },
+  progress: (name: string) => `Postęp: ${name}`,
+  place: (place: number) => `${place}. miejsce`,
+  podium: {
+    steps: 'kroki',
+    fewestSteps: 'najmniej kroków',
+    cells: 'odwiedzone pola',
+    fewestCells: 'najmniej pól',
+    ratio: (ratio: string) => `${ratio}× tyle co zwycięzca`,
+  },
+  raceRules:
+    'Każdy algorytm wykonuje tyle samo kroków na sekundę. Krok to jedno porównanie, zamiana, zapis albo oznaczenie elementu jako gotowego, więc wygrywa ten, kto potrzebuje ich najmniej.',
+  gridRules:
+    'Każdy algorytm odwiedza tyle samo pól na sekundę, a wygrywa ten, kto dotrze do celu po najmniejszej ich liczbie. Wejście na zwykłe pole kosztuje 1, a na błoto 5, więc szybki wynik nie zawsze oznacza najtańszą drogę.',
+  share: {
+    run: 'Kopiuj link do tego przebiegu',
+    race: 'Kopiuj link do tego wyścigu',
+    map: 'Kopiuj link do tej mapy',
+    copied: 'Skopiowano!',
+    failed: 'Nie udało się skopiować',
+  },
+  transport: {
+    toStart: 'Na początek',
+    back: 'Krok wstecz',
+    play: 'Start',
+    pause: 'Pauza',
+    forward: 'Krok do przodu',
+    toEnd: 'Na koniec',
+    timeline: 'Oś czasu',
+  },
+  legend: {
+    label: 'Legenda kolorów',
+    unsorted: 'jeszcze nieposortowany',
+    compared: 'właśnie porównywany',
+    written: 'zamiana lub zapis',
+    sorted: 'na swoim miejscu',
+    start: 'start',
+    goal: 'cel',
+    wall: 'ściana',
+    mud: 'błoto (koszt 5)',
+    frontier: 'czeka w kolejce',
+    visited: 'odwiedzone',
+    route: 'znaleziona droga',
+  },
+  info: {
+    howItWorks: 'Jak to działa',
+    pseudocode: 'Pseudokod na żywo',
+    watchFor: 'Na co patrzeć',
+    whenToUse: 'Kiedy używać',
+    goodFor: 'Dobry do',
+    weakAt: 'Słaby przy',
+    complexity: 'Złożoność',
+    best: 'Najlepszy przypadek',
+    bestHint: 'Najkorzystniejsze dane, np. już posortowane',
+    average: 'Średni przypadek',
+    averageHint: 'Typowe, losowe dane',
+    worst: 'Najgorszy przypadek',
+    worstHint: 'Najbardziej złośliwe dane',
+    memory: 'Dodatkowa pamięć',
+    memoryHint: 'Ile dodatkowej pamięci potrzeba poza samą tablicą',
+    stable: 'Stabilny',
+    stableHint: 'Czy równe elementy zachowują swoją pierwotną kolejność',
+    yes: 'tak',
+    no: 'nie',
+    explanation:
+      'O(n²) oznacza, że dwa razy więcej danych to około cztery razy więcej pracy. O(n log n) rośnie niewiele szybciej niż liniowo.',
+  },
+  sorting: {
+    bubble: {
+      analogy:
+        'Jak bąbelki w szklance wody: największe wartości powoli „wypływają” na koniec tablicy, jedna na każde przejście.',
+      steps: [
+        'Idź od lewej do prawej i porównuj każdą parę sąsiednich elementów.',
+        'Jeśli lewy jest większy od prawego, zamień je miejscami.',
+        'Po jednym przejściu największy element jest już na samym końcu.',
+        'Powtarzaj dla coraz krótszej, nieposortowanej części.',
+        'Jeśli w całym przejściu nie było żadnej zamiany, tablica jest posortowana i można skończyć.',
+      ],
+      goodFor: 'Nauka: to najprostszy do zrozumienia algorytm. Szybko kończy na danych już posortowanych.',
+      weakAt: 'Wszystkie większe zbiory. Przy 500 elementach robi ok. 125 tys. porównań.',
+      watchFor: 'Zielony „ogon” posortowanych elementów rośnie od prawej strony o jeden słupek na przejście.',
+    },
+    insertion: {
+      analogy:
+        'Jak układanie kart w ręce: bierzesz kolejną kartę i wsuwasz ją między już ułożone, w odpowiednie miejsce.',
+      steps: [
+        'Lewa część tablicy (na początku jeden element) jest posortowana.',
+        'Weź pierwszy element z nieposortowanej części.',
+        'Przesuwaj go w lewo, zamieniając z sąsiadem, dopóki sąsiad jest większy.',
+        'Gdy trafi na mniejszy lub równy element, jest na swoim miejscu.',
+        'Powtarzaj, aż cała tablica znajdzie się w posortowanej części.',
+      ],
+      goodFor: 'Małe tablice i dane prawie posortowane. Dlatego szybkie algorytmy, np. Tim sort, używają go do krótkich fragmentów.',
+      weakAt: 'Dane odwrócone: każdy element musi przejść całą drogę na początek.',
+      watchFor: 'Pojedyncze słupki „wędrują” w lewo, aż znajdą swoje miejsce. Na wzorcu „Prawie posortowane” kończy błyskawicznie.',
+    },
+    selection: {
+      analogy:
+        'Jak ustawianie ludzi według wzrostu: szukasz najniższej osoby w kolejce i stawiasz ją na początku, potem następnej najniższej itd.',
+      steps: [
+        'Przejrzyj całą nieposortowaną część i zapamiętaj najmniejszy element.',
+        'Zamień go z pierwszym elementem nieposortowanej części.',
+        'Ten element jest już na swoim miejscu, więc posortowana część rośnie o jeden.',
+        'Powtarzaj, aż zostanie jeden element.',
+      ],
+      goodFor: 'Sytuacje, w których zapis jest drogi: robi najwyżej n−1 zamian.',
+      weakAt: 'Prawie wszystko inne. Zawsze robi tyle samo porównań, nawet dla posortowanych danych.',
+      watchFor: 'Żółty znacznik przebiega całą resztę tablicy przed każdą zamianą. Licznik zamian rośnie bardzo wolno.',
+    },
+    merge: {
+      analogy:
+        'Jak sortowanie stosu klasówek we dwoje: dzielicie stos na pół, każdy sortuje swoją część, a potem łączycie je, biorąc zawsze mniejszą kartkę z wierzchu.',
+      steps: [
+        'Podziel tablicę na dwie połowy.',
+        'Każdą połowę posortuj w ten sam sposób, dzieląc dalej aż do pojedynczych elementów.',
+        'Pojedynczy element jest zawsze posortowany.',
+        'Scalaj pary posortowanych kawałków: porównuj ich pierwsze elementy i przepisuj mniejszy.',
+        'Na końcu scalasz dwie posortowane połowy całej tablicy.',
+      ],
+      goodFor: 'Duże zbiory, gdy liczy się przewidywalny czas i stabilność (równe elementy zachowują kolejność).',
+      weakAt: 'Zużycie pamięci: potrzebuje dodatkowego miejsca na kopie scalanych fragmentów.',
+      watchFor: 'Najpierw porządkują się małe kawałki, potem coraz większe bloki. Zamian jest zero, są tylko zapisy.',
+    },
+    quick: {
+      analogy:
+        'Jak dzielenie klasy na „niższych” i „wyższych” od wybranej osoby, a potem to samo w każdej grupie osobno.',
+      steps: [
+        'Wybierz jeden element jako pivot (tutaj: ostatni w zakresie).',
+        'Przejdź przez zakres i przenieś na lewo wszystko, co jest mniejsze od pivota.',
+        'Postaw pivot zaraz za mniejszymi elementami. Teraz jest na swoim ostatecznym miejscu.',
+        'Powtórz to samo osobno dla lewej i prawej części.',
+      ],
+      goodFor: 'Dane losowe. W praktyce jest często najszybszy, bo działa w miejscu i dobrze korzysta z pamięci podręcznej.',
+      weakAt: 'Dane już posortowane lub odwrócone, gdy pivot to ostatni element: każdy podział jest maksymalnie nierówny.',
+      watchFor: 'Zielone słupki to kolejne pivoty, które trafiły na swoje miejsce. Porównaj wzorce „Losowe” i „Posortowane”.',
+    },
+    heap: {
+      analogy:
+        'Jak turniej, w którym zwycięzca zawsze stoi na szczycie drabinki: zabierasz go, a na jego miejsce awansuje kolejny najlepszy.',
+      steps: [
+        'Ułóż tablicę w kopiec: drzewo, w którym każdy rodzic jest większy od swoich dzieci. Największy element trafia na początek.',
+        'Zamień pierwszy (największy) element z ostatnim w nieposortowanej części.',
+        'Ostatni element jest już na swoim miejscu.',
+        'Napraw kopiec: nowy element na szczycie „spada” w dół, aż rodzic znów będzie większy od dzieci.',
+        'Powtarzaj, aż kopiec będzie pusty.',
+      ],
+      goodFor: 'Gdy potrzebna jest gwarancja O(n log n) bez dodatkowej pamięci.',
+      weakAt: 'W praktyce zwykle wolniejszy od Quick sorta, bo skacze po odległych miejscach w tablicy.',
+      watchFor: 'Zamiany między początkiem a końcem tablicy i zielony ogon rosnący od prawej, jak w Bubble sorcie, ale znacznie szybciej.',
+    },
+  } as Record<string, SortExplanation>,
+  paths: {
+    astar: 'Najpierw pola, przez które droga do celu zapowiada się najtaniej. Szacuje odległość, więc idzie w stronę celu.',
+    dijkstra: 'Najpierw pola najtańsze do osiągnięcia od startu. Znajduje najtańszą drogę, ale szuka we wszystkich kierunkach.',
+    bfs: 'Fala rozchodząca się pole po polu. Znajduje drogę z najmniejszą liczbą pól, ale nie widzi, że błoto kosztuje więcej.',
+  } as Record<string, string>,
+}
+
+export type Messages = typeof pl

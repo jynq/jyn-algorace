@@ -12,10 +12,11 @@ Wizualizator algorytmów sortowania i szukania drogi: animacje na Canvas, oś cz
 - A*, Dijkstra i BFS na edytowalnej mapie ze ścianami, błotem i generatorem labiryntów
 - wzorce danych, regulacja prędkości, krok w przód i wstecz, liczniki operacji
 - cała konfiguracja zapisana w adresie URL
+- interfejs po polsku i po angielsku, motyw jasny i ciemny
 
 ## Instalacja
 
-Wymaga Node.js 22.12 or newer.
+Wymaga Node.js 22.12 lub nowszego.
 
 ```bash
 git clone https://github.com/jynq/jyn-algorace.git
@@ -41,5 +42,6 @@ npm run build
 | `src/view` | Renderery Canvas |
 | `src/ui` | React i Zustand |
 | `src/share` | Konfiguracja w adresie URL |
+| `src/i18n` | Teksty po polsku i po angielsku |
 
 Aby dodać algorytm, napisz generator w `src/core/sorting` i dopisz go w `src/core/registry.ts`. Push na `main` publikuje stronę na GitHub Pages.

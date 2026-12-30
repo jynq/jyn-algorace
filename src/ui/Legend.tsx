@@ -1,27 +1,30 @@
+import { useLanguage } from '../hooks/useLanguage'
+
 const SORT_ITEMS = [
-  ['--bar', 'jeszcze nieposortowany'],
-  ['--bar-compare', 'właśnie porównywany'],
-  ['--bar-write', 'zamiana lub zapis'],
-  ['--bar-sorted', 'na swoim miejscu'],
-]
+  ['--bar', 'unsorted'],
+  ['--bar-compare', 'compared'],
+  ['--bar-write', 'written'],
+  ['--bar-sorted', 'sorted'],
+] as const
 
 const GRID_ITEMS = [
   ['--start', 'start'],
-  ['--goal', 'cel'],
-  ['--wall', 'ściana'],
-  ['--mud', 'błoto (koszt 5)'],
-  ['--frontier', 'czeka w kolejce'],
-  ['--visited-to', 'odwiedzone'],
-  ['--route', 'znaleziona droga'],
-]
+  ['--goal', 'goal'],
+  ['--wall', 'wall'],
+  ['--mud', 'mud'],
+  ['--frontier', 'frontier'],
+  ['--visited-to', 'visited'],
+  ['--route', 'route'],
+] as const
 
 export function Legend({ kind = 'sort' }: { kind?: 'sort' | 'grid' }) {
+  const { text } = useLanguage()
   return (
-    <ul className="legend" aria-label="Legenda kolorów">
-      {(kind === 'sort' ? SORT_ITEMS : GRID_ITEMS).map(([color, label]) => (
+    <ul className="legend" aria-label={text.legend.label}>
+      {(kind === 'sort' ? SORT_ITEMS : GRID_ITEMS).map(([color, name]) => (
         <li key={color}>
           <i style={{ background: `var(${color})` }} />
-          {label}
+          {text.legend[name]}
         </li>
       ))}
     </ul>

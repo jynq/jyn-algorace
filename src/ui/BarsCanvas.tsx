@@ -1,3 +1,4 @@
+import { useLanguage } from '../hooks/useLanguage'
 import type { SortState } from '../engine/sortState'
 import { drawBars } from '../view/barsRenderer'
 import { useCanvas } from './useCanvas'
@@ -9,6 +10,7 @@ interface Props {
 }
 
 export function BarsCanvas({ state, maxValue, version }: Props) {
+  const { text } = useLanguage()
   const canvasRef = useCanvas((ctx, width, height, color) =>
     drawBars(ctx, state, maxValue, width, height, {
       background: color('--canvas-bg'),
@@ -25,7 +27,7 @@ export function BarsCanvas({ state, maxValue, version }: Props) {
       className="bars-canvas"
       data-version={version}
       role="img"
-      aria-label="Wizualizacja tablicy jako słupki"
+      aria-label={text.bars}
     />
   )
 }

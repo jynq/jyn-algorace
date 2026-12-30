@@ -62,8 +62,8 @@ const anyBoard = fc
       }),
   )
 
-describe('szukanie drogi', () => {
-  it.each(PATH_ALGORITHMS.map((a) => a.id))('%s: droga jest ciągła, omija ściany i ma podany koszt', (id) => {
+describe('pathfinding', () => {
+  it.each(PATH_ALGORITHMS.map((a) => a.id))('%s: the path is continuous, avoids walls and has the reported cost', (id) => {
     fc.assert(
       fc.property(anyBoard, (b) => {
         const { visited, route } = solve(id, b)
@@ -80,7 +80,7 @@ describe('szukanie drogi', () => {
     )
   })
 
-  it.each(['dijkstra', 'astar'])('%s: droga jest najtańsza', (id) => {
+  it.each(['dijkstra', 'astar'])('%s: the path is the cheapest', (id) => {
     fc.assert(
       fc.property(anyBoard, (b) => {
         expect(solve(id, b).route?.cost ?? Infinity).toBe(cheapest(b, (c) => cellCost(b, c)))
@@ -88,7 +88,7 @@ describe('szukanie drogi', () => {
     )
   })
 
-  it('BFS: droga ma najmniej pól', () => {
+  it('BFS: the path has the fewest cells', () => {
     fc.assert(
       fc.property(anyBoard, (b) => {
         expect((solve('bfs', b).route?.cells.length ?? Infinity) - 1).toBe(cheapest(b, () => 1))
@@ -96,7 +96,7 @@ describe('szukanie drogi', () => {
     )
   })
 
-  it('A* nigdy nie odwiedza więcej pól niż Dijkstra', () => {
+  it('A* never visits more cells than Dijkstra', () => {
     fc.assert(
       fc.property(anyBoard, (b) => {
         expect(solve('astar', b).visited.length).toBeLessThanOrEqual(solve('dijkstra', b).visited.length)
@@ -104,17 +104,17 @@ describe('szukanie drogi', () => {
     )
   })
 
-  it('BFS idzie przez błoto, Dijkstra je omija', () => {
+  it('BFS goes through mud, Dijkstra avoids it', () => {
     const b = board('S~~G', '....')
     expect(solve('bfs', b).route?.cost).toBe(11)
     expect(solve('dijkstra', b).route?.cost).toBe(5)
   })
 })
 
-describe('mapy', () => {
+describe('maps', () => {
   const kinds = MAP_KINDS.map((k) => k.id)
 
-  it.each(kinds)('%s: ta sama dla tego samego ziarna i zawsze do przejścia', (kind) => {
+  it.each(kinds)('%s: the same for the same seed and always passable', (kind) => {
     for (const { id } of GRID_SIZES) {
       for (let seed = 0; seed < 15; seed++) {
         const b = generateBoard(kind, id, seed)
@@ -126,11 +126,11 @@ describe('mapy', () => {
     }
   })
 
-  it('labirynt zależy od ziarna', () => {
+  it('the maze depends on the seed', () => {
     expect(generateBoard('maze', 'm', 1).cells).not.toEqual(generateBoard('maze', 'm', 2).cells)
   })
 
-  it('w labiryncie z każdego wolnego pola da się dojść do startu', () => {
+  it('every free cell of the maze is connected to the start', () => {
     const b = generateBoard('maze', 's', 3)
     b.cells.forEach((cell, c) => {
       if (cell !== WALL && c !== b.start) expect(solve('bfs', { ...b, goal: c }).route).not.toBeNull()
@@ -138,27 +138,27 @@ describe('mapy', () => {
   })
 })
 
-describe('edycja mapy', () => {
+describe('map editing', () => {
   const b = board('S..', '..G')
 
-  it('maluje pole bez zmiany oryginału', () => {
+  it('paints a cell without changing the original', () => {
     expect(paintCell(b, 1, WALL).cells[1]).toBe(WALL)
     expect(b.cells[1]).toBe(EMPTY)
   })
 
-  it('nie zamalowuje startu ani celu', () => {
+  it('does not paint over the start or the goal', () => {
     expect(paintCell(b, b.start, WALL)).toBe(b)
     expect(paintCell(b, b.goal, MUD)).toBe(b)
   })
 
-  it('przeniesienie startu usuwa ścianę, ale nie wchodzi na cel', () => {
+  it('moving the start removes a wall but never lands on the goal', () => {
     const moved = moveEndpoint(paintCell(b, 1, WALL), 'start', 1)
     expect(moved.start).toBe(1)
     expect(moved.cells[1]).toBe(EMPTY)
     expect(moveEndpoint(b, 'start', b.goal)).toBe(b)
   })
 
-  it('szybki ruch myszką nie zostawia dziur', () => {
+  it('a fast mouse move leaves no gaps', () => {
     const wide = { ...b, cols: 10, rows: 10 }
     expect(lineCells(wide, 0, 3)).toEqual([0, 1, 2, 3])
     const diagonal = lineCells(wide, 99, 0)

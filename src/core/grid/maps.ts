@@ -5,18 +5,18 @@ import { bfs } from './search'
 export type MapKind = 'maze' | 'mud' | 'scatter' | 'empty'
 export type GridSize = 's' | 'm' | 'l'
 
-export const MAP_KINDS: { id: MapKind; label: string }[] = [
-  { id: 'maze', label: 'Labirynt' },
-  { id: 'mud', label: 'Bagna' },
-  { id: 'scatter', label: 'Losowe ściany' },
-  { id: 'empty', label: 'Pusta' },
+export const MAP_KINDS: { id: MapKind }[] = [
+  { id: 'maze' },
+  { id: 'mud' },
+  { id: 'scatter' },
+  { id: 'empty' },
 ]
 
 /** Dimensions are odd because maze corridors lie on odd cells. */
-export const GRID_SIZES: { id: GridSize; label: string; cols: number; rows: number }[] = [
-  { id: 's', label: 'Mała (21 × 13)', cols: 21, rows: 13 },
-  { id: 'm', label: 'Średnia (35 × 21)', cols: 35, rows: 21 },
-  { id: 'l', label: 'Duża (55 × 33)', cols: 55, rows: 33 },
+export const GRID_SIZES: { id: GridSize; cols: number; rows: number }[] = [
+  { id: 's', cols: 21, rows: 13 },
+  { id: 'm', cols: 35, rows: 21 },
+  { id: 'l', cols: 55, rows: 33 },
 ]
 
 export function gridDimensions(size: GridSize): { cols: number; rows: number } {

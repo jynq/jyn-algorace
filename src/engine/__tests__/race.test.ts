@@ -8,14 +8,14 @@ describe('Race', () => {
   const input = generateInput('random', 60, 7)
   const raceOf = (...ids: string[]) => new Race(ids.map((id) => new SortTrace(input, getSortAlgorithm(id).run)))
 
-  it('trwa tak długo jak najwolniejszy zawodnik', () => {
+  it('lasts as long as the slowest racer', () => {
     const race = raceOf('bubble', 'quick')
     const [bubble, quick] = race.lanes
     expect(bubble.length).toBeGreaterThan(quick.length)
     expect(race.length).toBe(bubble.length)
   })
 
-  it('każdy zawodnik wykonuje tyle samo kroków, a kto skończył, czeka na mecie', () => {
+  it('every racer takes the same number of steps and waits once finished', () => {
     const race = raceOf('bubble', 'quick')
     const [bubble, quick] = race.lanes
     race.seek(100)
@@ -24,7 +24,7 @@ describe('Race', () => {
     expect([bubble.cursor, quick.cursor]).toEqual([quick.length + 5, quick.length])
   })
 
-  it('przewijanie wstecz cofa wszystkich, a wyjście poza zakres jest przycinane', () => {
+  it('seeking back rewinds everyone and out-of-range values are clamped', () => {
     const race = raceOf('merge', 'heap')
     race.seek(race.length + 1000)
     expect(race.cursor).toBe(race.length)
@@ -35,14 +35,14 @@ describe('Race', () => {
     expect(race.lanes.map((lane) => lane.current.values)).toEqual([input, input])
   })
 
-  it('klasyfikacja idzie od najmniejszej liczby kroków', () => {
+  it('standings start from the fewest steps', () => {
     const race = raceOf('bubble', 'quick', 'heap')
     expect(race.standings.map((s) => s.place)).toEqual([1, 2, 3])
     expect(race.standings[0].lane).toBe(1)
     expect(race.standings.map((s) => s.steps)).toEqual(race.lanes.map((l) => l.length).sort((a, b) => a - b))
   })
 
-  it('przy remisie miejsce jest wspólne, a następne przepada', () => {
+  it('a tie shares the place and skips the next one', () => {
     const race = raceOf('bubble', 'quick', 'quick')
     expect(race.standings).toMatchObject([
       { lane: 1, place: 1 },

@@ -8,11 +8,11 @@ describe('SortTrace', () => {
   const input = generateInput('random', 120, 3)
   const trace = new SortTrace(input, getSortAlgorithm('bubble').run)
 
-  it('nie zmienia danych wejściowych', () => {
+  it('does not change the input', () => {
     expect(trace.input).toEqual(generateInput('random', 120, 3))
   })
 
-  it('przewijanie wstecz daje ten sam stan co odtwarzanie od początku', () => {
+  it('seeking back gives the same state as replaying from the start', () => {
     const targets = [trace.length, 1234, 501, 500, 499, 0, 7000, 3]
     for (const target of targets) {
       trace.seek(target)
@@ -25,14 +25,14 @@ describe('SortTrace', () => {
     }
   })
 
-  it('na końcu tablica jest posortowana', () => {
+  it('the array is sorted at the end', () => {
     trace.seek(trace.length)
     expect(trace.current.values).toEqual(input.slice().sort((a, b) => a - b))
   })
 })
 
 describe('Player', () => {
-  it('przy 30 krokach na sekundę daje 30 kroków w 60 klatkach', () => {
+  it('gives 30 steps in 60 frames at 30 steps per second', () => {
     const player = new Player(30)
     player.play()
     let total = 0
@@ -41,13 +41,13 @@ describe('Player', () => {
     expect(total).toBeLessThanOrEqual(30)
   })
 
-  it('przy 1000 krokach na sekundę jedna klatka obejmuje wiele kroków', () => {
+  it('covers many steps in one frame at 1000 steps per second', () => {
     const player = new Player(1000)
     player.play()
     expect(player.tick(16)).toBe(16)
   })
 
-  it('w pauzie nie daje kroków', () => {
+  it('gives no steps while paused', () => {
     const player = new Player(1000)
     expect(player.tick(16)).toBe(0)
   })
